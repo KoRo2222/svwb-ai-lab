@@ -1,0 +1,15 @@
+card_id,name,class_id,type,cost,attack,health,copies
+survey_runner,方眼町の伝令,swordcraft,follower,1,1,2,3
+survey_scribe,石筆の記録係,neutral,follower,1,2,1,3
+survey_watch,方眼町の夜警,swordcraft,follower,2,2,2,3
+survey_ferrier,水準標の渡守,neutral,follower,2,1,3,3
+survey_mason,目盛橋の石工,neutral,follower,2,3,1,3
+survey_guide,子午線の案内役,neutral,follower,3,2,4,3
+survey_captain,測線隊の副長,swordcraft,follower,3,3,3,3
+survey_rider,方眼町の早駆け,swordcraft,follower,3,4,2,3
+survey_guard,標石の衛兵,swordcraft,follower,4,3,5,3
+survey_scout,測線隊の斥候,swordcraft,follower,4,4,4,3
+survey_pilot,潮位塔の水先人,neutral,follower,5,4,6,3
+survey_warden,分水嶺の番人,neutral,follower,5,5,5,3
+survey_marshal,方眼町の隊長,swordcraft,follower,6,6,5,3
+survey_keeper,原点塔の守人,neutral,follower,7,5,8,1

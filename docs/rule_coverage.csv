@@ -1,0 +1,18 @@
+﻿rule_id,feature,scope,status,source_url,checked_date,expected_behavior,test_ids,notes
+R01,デッキ・クラス・カードプール,枚数、同名制限、クラス、使用禁止/制限、トークン,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R01.*
+R02,開始・マリガン,シャッフル、初期手札、先後、引き直しの選択と順序,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R02.*
+R03,ターン・PP,開始/終了フェーズ、ドロー、最大PP、エクストラPP、回復、増減,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R03.*
+R04,領域,手札、山札、場、墓場/墓場数、消滅、リーダーエリア、溢れ,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R04.*
+R05,カードプレイ,フォロワー/スペル/アミュレット、支払、対象不在、複数選択、モード,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R05.*
+R06,戦闘,攻撃権、召喚ターン、守護、突進、疾走、ダメージ同時性、複数攻撃,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R06.*
+R07,進化・超進化,EP/SEP、手動/効果による進化、能力、攻撃可否、耐性、追加ダメージ,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R07.*
+R08,勝敗,HP、デッキ切れ、特殊勝敗、同時勝敗、投了、公式ルール上の引分,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R08.*
+R09,基本キーワード,必殺、ドレイン、バリア、オーラ、威圧等の公式用語・相互作用,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R09.*
+R10,誘発/継続,ファンファーレ、ラストワード、進化/超進化時、ターン開始/終了、常在効果、優先順,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R10.*
+R11,アミュレット,カウントダウン、アクト、土の印など,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R11.*
+R12,クレスト/信仰,付与/消失/重複/上限、継続効果、処理順、現行の追加仕様,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R12.*
+R13,クラス固有,コンボ、スペルブースト、覚醒など公式用語全件を調査し個別ID化,unknown,,,,,
+R14,その他カード能力,エンハンス、条件分岐、選択肢、融合等、現行公式に実在する機構を確認して追加,unknown,,,,,
+R15,カード操作,生成、召喚、破壊、消滅、変身、回収、コスト/能力変更、ランダム、コピー,unknown,,,,,
+R16,裁定,同時発動、途中誘発、対象消失、ダメージ置換、死亡、勝敗判定、効果参照時点,unknown,,,,,個別裁定は rulings/wb-constructed-20261209-r1.csv の R16.*
+R17,版管理,ルールパック、カードパック、過去環境、形式別制約,unknown,,,,,

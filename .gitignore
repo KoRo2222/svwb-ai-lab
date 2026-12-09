@@ -1,0 +1,33 @@
+# Local inputs and experiment output
+/data/*
+!/data/rulesets/
+!/data/sample/
+!/data/schemas/
+/assets/
+runs/
+checkpoints/
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Local credentials and settings
+.env
+.env.*
+/.streamlit/secrets.toml
+
+# Python environments, generated files and tool caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+/htmlcov/

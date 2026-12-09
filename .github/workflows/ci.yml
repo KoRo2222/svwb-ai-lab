@@ -1,0 +1,38 @@
+name: CPU checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          version: "0.10.6"
+          enable-cache: false
+      - name: Sync development environment
+        run: uv sync --locked --group dev
+      - name: CLI smoke test
+        run: uv run --locked svlab --help
+      - name: Tests
+        run: uv run --locked pytest
+      - name: Lint
+        run: uv run --locked ruff check .
+      - name: Formatting
+        run: uv run --locked ruff format --check .
+      - name: Types
+        run: uv run --locked mypy
