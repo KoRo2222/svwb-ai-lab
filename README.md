@@ -6,6 +6,25 @@ M0 では開発環境と CLI の起動を確認できます。対戦エンジン
 
 M1.1 の成果は [個別裁定と初期デッキの調査記録](docs/M1_1_RULE_RESEARCH.md) と [エンジン設計](docs/adr/0002-headless-transitions.md) にあります。CLI で対戦を開始できるのは、初期デッキに必要な裁定の確定・実装・検証後です。
 
+M1.2 の `engine-preview` は自作の果樹園fixtureから、指定席の観測をJSONで表示します。1つ目のコマンドは初期手札、2つ目は最初のターン開始時の資源・ドロー・合法候補を確認できます。 [検証範囲](docs/M1_2_ENGINE.md)
+
+```console
+uv run --locked svlab engine-preview --seed 7 --seat 1
+uv run --locked svlab engine-preview --seed 7 --seat 1 --start-turn
+```
+
+`uv run --locked svlab rules-status` は正式ルール参照プロファイルの設定値、裁定の確認・実装状況、開始可否と理由をJSONで表示します。現在は必須裁定の実装と検証が残っているため、正式対戦は開始不可です。
+
+`rule-preview` は対象版の値を使い、自作の検証状態から個別の処理を実行します。
+
+```console
+uv run --locked svlab rule-preview opening --seed 7 --seat 1
+uv run --locked svlab rule-preview mulligan --seed 7 --seat 1
+uv run --locked svlab rule-preview pp
+uv run --locked svlab rule-preview turn
+uv run --locked svlab rule-preview turn-limit
+```
+
 ## 開発環境
 
 Windows x64 または Ubuntu x64、CPython 3.12、uv 0.10.6 を使用します。uv は既存の互換 Python を利用できます。GitHub Actions は CPU 上で同じチェックを実行します。

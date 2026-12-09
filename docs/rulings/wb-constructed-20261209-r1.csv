@@ -1,25 +1,25 @@
 rule_id,status,sample_required,source_url,source_section,checked_date,depends_on,expected_behavior,open_question,positive_id,positive_case,negative_id,negative_case
-R01.01,specified,yes,https://shadowverse-wb.com/ja/deck/beginner/build/,デッキ作成,2026-12-09,,通常構築の対戦用デッキは40枚。,,R01.01.P,40枚で枚数条件成立,R01.01.N,39枚と41枚は開始拒否
-R01.02,specified,yes,https://shadowverse-wb.com/ja/deck/beginner/build/,クラス選択,2026-12-09,,7リーダークラスのうち1クラスを選び、そのクラスとニュートラルを構築に使える。,,R01.02.P,ロイヤルとニュートラルを混成可能,R01.02.N,ロイヤルに他の専用クラスを混ぜると拒否
-R01.03,specified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,再録カード・同名カード,2026-12-09,,標準の構築上限は同名合計3枚。,,R01.03.P,対象形式で使用可の再録2枚と元カード1枚で上限内,R01.03.N,対象形式で使用可の同名再録を足して4枚なら拒否
-R01.04,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,トークン,2026-12-09,,トークンは初期デッキに編成できない。,,R01.04.P,通常カードだけならトークン検査に合格,R01.04.N,40枚中1枚がトークンなら拒否
+R01.01,verified,yes,https://shadowverse-wb.com/ja/deck/beginner/build/,デッキ作成,2026-12-09,,通常構築の対戦用デッキは40枚。,,R01.01.P,40枚で枚数条件成立,R01.01.N,39枚と41枚は開始拒否
+R01.02,verified,yes,https://shadowverse-wb.com/ja/deck/beginner/build/,クラス選択,2026-12-09,,7リーダークラスのうち1クラスを選び、そのクラスとニュートラルを構築に使える。,,R01.02.P,ロイヤルとニュートラルを混成可能,R01.02.N,ロイヤルに他の専用クラスを混ぜると拒否
+R01.03,verified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,再録カード・同名カード,2026-12-09,,標準の構築上限は同名合計3枚。,,R01.03.P,対象形式で使用可の再録2枚と元カード1枚で上限内,R01.03.N,対象形式で使用可の同名再録を足して4枚なら拒否
+R01.04,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,トークン,2026-12-09,,トークンは初期デッキに編成できない。,,R01.04.P,通常カードだけならトークン検査に合格,R01.04.N,40枚中1枚がトークンなら拒否
 R01.05,specified,no,https://shadowverse-wb.com/ja/system/cardbattle/deck/,フォーマットの種類,2026-12-09,,ローテーションは直近6パックとベーシック、アンリミテッドは全パックとベーシックに禁止・制限を適用する。,,R01.05.P,ローテーションでベーシックを候補に含む,R01.05.N,再録もない範囲外の旧パック専用カードはローテーションから除く
 R01.06,specified,no,https://shadowverse-wb.com/ja/system/cardbattle/deck/,フォーマットの種類,2026-12-09,,スターターは第1弾とベーシックのリリース時能力。インフィニティはアンリミテッドに禁止・制限指定があると開放される。,,R01.06.P,スターターで対象カードの初出版を参照,R01.06.N,スターターに調整後能力を無条件で適用したら失敗
 R01.90,unknown,no,https://shadowverse-wb.com/ja/system/cardbattle/deck/,実環境の指定一覧,2026-12-09,,,対象日・形式ごとの実カード全件の使用可否と枚数制限の版。対象リストと発効日を個別に確認する。,,,,
-R02.01,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,先攻 / 後攻,2026-12-09,,開始時に先後をランダムに決定する。,,R02.01.P,各席に異なる手番を1つずつ割当,R02.01.N,両者先攻という開始状態を拒否
-R02.02,specified,yes,https://shadowverse-wb.com/en/system/cardbattle/battle/,Redrawing Your Starting Hand,2026-12-09,,各自の初手4枚から任意の部分集合を一度だけ交換できる。,,R02.02.P,全保持と4枚交換のどちらも選択可能,R02.02.N,確定した同じプレイヤーの2回目の交換を拒否
-R02.03,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,初手の引き直し,2026-12-09,R02.02,交換対象の現物を交換ドローから除外する。同名の別個体は候補に残る。,,R02.03.P,同名A1を返しA2を受け取れる,R02.03.N,A1を返した直後の交換でA1が再出現したら失敗
+R02.01,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,先攻 / 後攻,2026-12-09,,開始時に先後をランダムに決定する。,,R02.01.P,各席に異なる手番を1つずつ割当,R02.01.N,両者先攻という開始状態を拒否
+R02.02,verified,yes,https://shadowverse-wb.com/en/system/cardbattle/battle/,Redrawing Your Starting Hand,2026-12-09,,各自の初手4枚から任意の部分集合を一度だけ交換できる。,,R02.02.P,全保持と4枚交換のどちらも選択可能,R02.02.N,確定した同じプレイヤーの2回目の交換を拒否
+R02.03,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,初手の引き直し,2026-12-09,R02.02,交換対象の現物を交換ドローから除外する。同名の別個体は候補に残る。,,R02.03.P,同名A1を返しA2を受け取れる,R02.03.N,A1を返した直後の交換でA1が再出現したら失敗
 R02.90,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,初手の引き直し,2026-12-09,R02.03,,交換後に返した個体が山札のどこからどの分布で再び引けるか。,,,,
 R02.91,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,初手の引き直し・表示情報,2026-12-09,R02.02,,相手の交換枚数・交換位置がどの時点で誰に公開されるか。,,,,
-R03.01,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,ターン,2026-12-09,,通常の操作は先攻から交互に自分のターンに行う。,,R03.01.P,先攻終了後に後攻がプレイ,R03.01.N,相手ターンに通常プレイを要求したら拒否
-R03.02,specified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,後攻のとき、1ターン目,2026-12-09,,初回を含め自分のターンの通常ドローは1枚。,,R03.02.P,後攻第1ターンに山札が1減る,R03.02.N,先後差として後攻に2枚配ったら失敗
-R03.03,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,PP,2026-12-09,,自ターン開始時に最大PPを1増やして10で頭打ちにし、新しい最大値まで残量を回復する。,,R03.03.P,最大4・残0から最大5・残5,R03.03.N,最大10から次の開始で最大11なら失敗
-R03.04,specified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて・上限,2026-12-09,R03.03,後攻がそのターンの残量だけ1増やせる。残量は10を超え得る。,,R03.04.P,最大10・残10から最大10・残11,R03.04.N,先攻に使用候補があれば失敗
-R03.05,specified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて・再使用,2026-12-09,R03.04,後攻5ターンまでに使用済みなら6ターンから再使用可。1戦最大2回。,,R03.05.P,5で使い切った後、6で2回目が可能,R03.05.N,6で初めて使い切った後、7に2回目があれば失敗
-R03.06,specified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて・キャンセル,2026-12-09,R03.04,起動後、残PPが1以上なら再選択または終了で取り消せる。,,R03.06.P,残1で再選択とターン終了を別々に試すと両方で取消,R03.06.N,使い切って残0では再選択による取消を認めない
+R03.01,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,ターン,2026-12-09,,通常の操作は先攻から交互に自分のターンに行う。,,R03.01.P,先攻終了後に後攻がプレイ,R03.01.N,相手ターンに通常プレイを要求したら拒否
+R03.02,verified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,後攻のとき、1ターン目,2026-12-09,,初回を含め自分のターンの通常ドローは1枚。,,R03.02.P,後攻第1ターンに山札が1減る,R03.02.N,先後差として後攻に2枚配ったら失敗
+R03.03,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,PP,2026-12-09,,自ターン開始時に最大PPを1増やして10で頭打ちにし、新しい最大値まで残量を回復する。,,R03.03.P,最大4・残0から最大5・残5,R03.03.N,最大10から次の開始で最大11なら失敗
+R03.04,verified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて・上限,2026-12-09,R03.03,後攻がそのターンの残量だけ1増やせる。残量は10を超え得る。,,R03.04.P,最大10・残10から最大10・残11,R03.04.N,先攻に使用候補があれば失敗
+R03.05,verified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて・再使用,2026-12-09,R03.04,後攻5ターンまでに使用済みなら6ターンから再使用可。1戦最大2回。,,R03.05.P,5で使い切った後、6で2回目が可能,R03.05.N,6で初めて使い切った後、7に2回目があれば失敗
+R03.06,verified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて・キャンセル,2026-12-09,R03.04,起動後、残PPが1以上なら再選択または終了で取り消せる。,,R03.06.P,残1で再選択とターン終了を別々に試すと両方で取消,R03.06.N,使い切って残0では再選択による取消を認めない
 R03.90,unknown,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて,2026-12-09,R03.06,,全消費後に同ターン中の効果でPPを回復した場合の取消可能性と消費履歴。,,,,
 R03.91,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,ターン開始・デッキ,2026-12-09,R03.03 R08.02,,通常ドローで山札切れになるターンのPP更新と敗北判定の先後。終局時の公開資源値を照合する。,,,,
-R04.01,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,手札,2026-12-09,R03.02,通常上限は9枚。満杯の通常ドローは引いた個体が墓場に行く。,,R04.01.P,8枚から1枚引いて9枚,R04.01.N,9枚から引いて既存の手札を捨てたり10枚保持したら失敗
+R04.01,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,手札,2026-12-09,R03.02,通常上限は9枚。満杯の通常ドローは引いた個体が墓場に行く。,,R04.01.P,8枚から1枚引いて9枚,R04.01.N,9枚から引いて既存の手札を捨てたり10枚保持したら失敗
 R04.02,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,場のカード,2026-12-09,,各プレイヤーの場の上限は5。,,R04.02.P,4枠使用中なら通常フォロワーで5枠目を使用,R04.02.N,満杯で通常フォロワーを6体目として出すのは不可
 R04.03,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,墓場・破壊,2026-12-09,,墓場数は消費済みカードを数える資源。通常のフォロワー破壊で増える。,,R04.03.P,自分の通常フォロワー1体だけ破壊され墓場数が1増える,R04.03.N,未破壊でダメージを受けただけなら増えない
 R04.04,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,生成・場に出す,2026-12-09,R04.02,生成して場に置く処理では、空き枠を超えた分は場にも墓場数にも加わらない。,,R04.04.P,空き1枠で2体生成すると1体が場に出る,R04.04.N,出なかった1体で墓場数が増えたら失敗
@@ -39,11 +39,11 @@ R07.05,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,超
 R07.06,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,超進化・攻撃破壊,2026-12-09,R07.03 R06.02,超進化個体が攻撃して交戦相手を破壊すると敵リーダーへ1点。攻撃中に能力で破壊した場合も含む。,,R07.06.P,通常戦闘で攻撃対象を倒し敵リーダー20→19,R07.06.N,攻撃対象が生存したのに追加1点なら失敗
 R07.07,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化,2026-12-09,R07.02,通常進化済みの個体に再度の通常進化はできない。,,R07.07.P,同じ場の別の進化前個体は次ターンEPがあれば候補,R07.07.N,進化済み個体を次ターンにEPで再進化させたら失敗
 R07.90,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化・超進化,2026-12-09,R07.04,,進化済み個体を後のターンにSEPで手動超進化する可否の明文。通常の再進化禁止と区別して照合する。,,,,
-R08.01,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,体力アイコン・勝敗,2026-12-09,,通常リーダーは体力20で開始。片側だけが0に達すればその側が敗北。,,R08.01.P,相手残1に1点で自分が勝利,R08.01.N,相手残2に1点で終局したら失敗
-R08.02,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,デッキ,2026-12-09,R03.02,通常は空の山札から引こうとした側が敗北。,,R08.02.P,残0で通常ドローして敗北,R08.02.N,最後の1枚を正常に引いただけでは敗北しない
+R08.01,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,体力アイコン・勝敗,2026-12-09,,通常リーダーは体力20で開始。片側だけが0に達すればその側が敗北。,,R08.01.P,相手残1に1点で自分が勝利,R08.01.N,相手残2に1点で終局したら失敗
+R08.02,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,デッキ,2026-12-09,R03.02,通常は空の山札から引こうとした側が敗北。,,R08.02.P,残0で通常ドローして敗北,R08.02.N,最後の1枚を正常に引いただけでは敗北しない
 R08.03,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,お互いのリーダーの体力が0,2026-12-09,R08.01,同一処理で両者の体力が0になるFAQの条件では非ターン側が勝つ。,,R08.03.P,先攻ターンに両者0なら後攻勝利,R08.03.N,後攻ターンの両者0を引分や後攻勝利にしない
-R08.04,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,上限ターン,2026-12-09,R03.01,後攻の第40ターンが決着なく終わると両者敗北。,,R08.04.P,両者生存で後攻40終了なら両者に敗北を記録,R08.04.N,先攻40終了だけではこの敗北を記録しない
-R08.05,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,メニューボタン,2026-12-09,,リタイアしたプレイヤーが敗北する。,,R08.05.P,生存中に投了した側の敗北を記録,R08.05.N,単なるターン終了を投了として扱わない
+R08.04,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,上限ターン,2026-12-09,R03.01,後攻の第40ターンが決着なく終わると両者敗北。,,R08.04.P,両者生存で後攻40終了なら両者に敗北を記録,R08.04.N,先攻40終了だけではこの敗北を記録しない
+R08.05,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,メニューボタン,2026-12-09,,リタイアしたプレイヤーが敗北する。,,R08.05.P,生存中に投了した側の敗北を記録,R08.05.N,単なるターン終了を投了として扱わない
 R08.90,unknown,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,勝敗判定,2026-12-09,R07.06 R08.01,,超進化の追加1点と破壊処理の間の終局チェック位置。複数勝敗条件の優先関係は確認できた個別事例ごとに扱う。,,,,
 R09.01,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,突進・疾走,2026-12-09,R06.01,登場ターンの突進は対フォロワー、疾走はリーダーも候補。,,R09.01.P,疾走持ちがそのターンに敵リーダーを攻撃,R09.01.N,突進だけで登場直後にリーダーを選べたら失敗
 R09.02,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,守護,2026-12-09,R06.01,有効な守護があるときは攻撃対象が守護に制限される。潜伏・威圧との併有で守護は無効。,,R09.02.P,有効な守護2体ならどちらも対象にできる,R09.02.N,守護が有効なのにリーダーを選べたら失敗

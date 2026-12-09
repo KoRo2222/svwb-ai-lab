@@ -14,3 +14,9 @@ Build an independent, offline AI research and game-development support platform 
 - Work one milestone or vertical slice per session. Inspect repo status and environment before edits, preserve user work. Never push, create remote, install system dependencies, spend money, use private data externally or run expensive training without permission. Choose reversible defaults for small gaps; log decisions. Do not rewrite existing implementation blindly.
 - Python 3.11 proposed; verify compatible versions, use uv/lock or documented fallback. CPU required; GPU optional. Use type hints, small modules, explicit versions, seeds, and tests. Japanese docs and progress, English code identifiers.
 - No fabricated test passes, charts, experiment results, or screenshots. Run relevant tests, lint, formatting check and type checks; record exact commands/results and blockers. Update progress, rule coverage, ADRs and artifact provenance. Do not mark a milestone complete until acceptance gates are met. No secrets or raw local data in logs or git.
+
+## 表示言語と開発言語
+
+- GUI、CLIのヘルプと実行結果、自作のエラーと警告、対戦ログ、リプレイ、分析・グラフ、文書、コメントとdocstring、コミットメッセージ、利用者とのやりとりには原則として日本語を使う。
+- コードの識別子、パス・ファイル名、APIキー、JSONスキーマのフィールド名などは英語で記述する。PPO、Self-Play、Action Maskingなどの専門用語は慣用表記を使える。
+- 表示文言は内部の状態・識別子から分離する。既存の英語表示は各工程の変更範囲に合わせて段階的に日本語化する。

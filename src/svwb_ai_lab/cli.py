@@ -6,10 +6,10 @@ from importlib.metadata import version
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Parse command-line arguments and show help when no option is given."""
+    """操作を解析し、引数なしの場合はヘルプを表示する。"""
     parser = argparse.ArgumentParser(
         prog="svlab",
-        description="Offline research tools for card game development.",
+        description="カードゲーム開発向けのオフライン研究ツール。",
         allow_abbrev=False,
     )
     parser.add_argument(
@@ -17,6 +17,43 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="version",
         version=f"%(prog)s {version('svwb-ai-lab')}",
     )
-    parser.parse_args(argv)
-    parser.print_help()
+    commands = parser.add_subparsers(dest="command")
+    engine_preview = commands.add_parser(
+        "engine-preview",
+        help="自作検証盤面の指定席の観測を表示",
+        allow_abbrev=False,
+    )
+    engine_preview.add_argument("--seed", type=int, default=7)
+    engine_preview.add_argument("--seat", type=int, choices=(0, 1), default=0)
+    engine_preview.add_argument("--start-turn", action="store_true")
+    commands.add_parser(
+        "rules-status",
+        help="対象版のルール値、裁定の対応状況、開始を保留する理由を表示",
+        allow_abbrev=False,
+    )
+    component = commands.add_parser(
+        "rule-preview", help="対象版の値で個別の状態遷移を確認", allow_abbrev=False
+    )
+    component.add_argument(
+        "scenario",
+        choices=("opening", "mulligan", "pp", "turn", "turn-limit"),
+        help="配布・引き直し・PP・手番交代・ターン上限の検証項目",
+    )
+    component.add_argument("--seed", type=int, default=7, help="乱数シード")
+    component.add_argument("--seat", type=int, choices=(0, 1), default=0, help="観測する座席")
+    options = parser.parse_args(argv)
+    if options.command == "engine-preview":
+        from .engine.preview import preview
+
+        print(preview(options.seed, 0 if options.seat == 0 else 1, options.start_turn))
+    elif options.command == "rules-status":
+        from .engine.profiles import official_report
+
+        print(official_report())
+    elif options.command == "rule-preview":
+        from .engine.components import preview_component
+
+        print(preview_component(options.scenario, options.seed, 0 if options.seat == 0 else 1))
+    else:
+        parser.print_help()
     return 0

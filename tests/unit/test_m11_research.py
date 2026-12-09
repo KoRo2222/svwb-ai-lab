@@ -30,7 +30,13 @@ def test_rulings_link_to_categories_evidence_and_case_specs() -> None:
         assert url.scheme == "https" and url.hostname == "shadowverse-wb.com", key
         assert row["source_section"].strip()
         assert date.fromisoformat(row["checked_date"]) == date(2026, 12, 9)
-        assert row["status"] in {"specified", "unknown"}, key
+        assert row["status"] in {
+            "specified",
+            "implemented",
+            "verified",
+            "unknown",
+            "unsupported",
+        }, key
         if row["status"] == "unknown":
             assert row["open_question"].strip()
             for field in (
