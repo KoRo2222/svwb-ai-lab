@@ -49,11 +49,14 @@ def test_rules_status_reports_official_profile_and_blockers() -> None:
     data = loads(result.stdout)
     assert data["profile"] == "official_reference"
     assert data["settings"]["deck_size"] == 40 and data["settings"]["opening_hand_size"] == 4
-    assert data["coverage"]["implementation_bindings"] == data["coverage"]["verified"] == 18
+    assert data["coverage"]["implementation_bindings"] == 41
+    assert data["coverage"]["verified"] == 33
     assert data["start"]["allowed"] is False
     assert data["start"]["mandatory_blockers"]["R02.90"] == "unknown"
     assert "R02.90" in data["unresolved"]
-    assert "R06.01" in data["unimplemented"]
+    assert data["start"]["mandatory_blockers"]["R07.06"] == "implemented"
+    assert "R06.90" in data["unimplemented"]
+    assert "R06.01" not in data["unimplemented"]
     assert "R01.01" not in data["unimplemented"]
     assert not result.stderr
 
@@ -86,3 +89,29 @@ def test_rule_preview_reports_isolated_component(
     elif scenario == "turn-limit":
         value = value["kind"]
     assert value == expected
+
+
+@pytest.mark.parametrize(
+    ("scenario", "action", "event"),
+    [
+        ("play", "play", "card_played"),
+        ("combat", "attack", "destroyed"),
+        ("leader", "attack", "damage"),
+        ("evolve", "evolve", "evolved"),
+        ("super-evolve", "super_evolve", "super_evolved"),
+        ("keyword", "attack", "attacked"),
+        ("effect", "play", "effect_resolved"),
+    ],
+)
+def test_battle_preview_runs_shared_transitions(scenario: str, action: str, event: str) -> None:
+    result = subprocess.run(
+        ["svlab", "battle-preview", scenario], capture_output=True, text=True, check=True
+    )
+    report = loads(result.stdout)
+    assert report["profile"] == "component_fixture"
+    assert report["action"]["kind"] == action
+    assert report["after"]["decision"] == report["before"]["decision"] + 1
+    assert event in {entry["kind"] for entry in report["events"]}
+    assert all(entry["message"] for entry in report["events"])
+    assert "instance_id" not in result.stdout and "rng_state" not in result.stdout
+    assert not result.stderr

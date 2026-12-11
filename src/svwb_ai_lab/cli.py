@@ -1,4 +1,4 @@
-"""Command-line entry point."""
+"""CLIの入口。"""
 
 import argparse
 from collections.abc import Sequence
@@ -41,6 +41,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     component.add_argument("--seed", type=int, default=7, help="乱数シード")
     component.add_argument("--seat", type=int, choices=(0, 1), default=0, help="観測する座席")
+    battle = commands.add_parser(
+        "battle-preview", help="カード使用・戦闘・進化・効果を自作盤面で確認", allow_abbrev=False
+    )
+    battle.add_argument(
+        "scenario",
+        choices=("play", "combat", "leader", "evolve", "super-evolve", "keyword", "effect"),
+        help="個別検証する処理",
+    )
+    battle.add_argument("--seed", type=int, default=7, help="乱数シード")
     options = parser.parse_args(argv)
     if options.command == "engine-preview":
         from .engine.preview import preview
@@ -54,6 +63,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from .engine.components import preview_component
 
         print(preview_component(options.scenario, options.seed, 0 if options.seat == 0 else 1))
+    elif options.command == "battle-preview":
+        from .engine.battle_preview import preview_battle
+
+        print(preview_battle(options.scenario, options.seed))
     else:
         parser.print_help()
     return 0

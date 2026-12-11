@@ -20,24 +20,24 @@ R03.06,verified,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクス�
 R03.90,unknown,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,エクストラPPについて,2026-12-09,R03.06,,全消費後に同ターン中の効果でPPを回復した場合の取消可能性と消費履歴。,,,,
 R03.91,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,ターン開始・デッキ,2026-12-09,R03.03 R08.02,,通常ドローで山札切れになるターンのPP更新と敗北判定の先後。終局時の公開資源値を照合する。,,,,
 R04.01,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,手札,2026-12-09,R03.02,通常上限は9枚。満杯の通常ドローは引いた個体が墓場に行く。,,R04.01.P,8枚から1枚引いて9枚,R04.01.N,9枚から引いて既存の手札を捨てたり10枚保持したら失敗
-R04.02,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,場のカード,2026-12-09,,各プレイヤーの場の上限は5。,,R04.02.P,4枠使用中なら通常フォロワーで5枠目を使用,R04.02.N,満杯で通常フォロワーを6体目として出すのは不可
-R04.03,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,墓場・破壊,2026-12-09,,墓場数は消費済みカードを数える資源。通常のフォロワー破壊で増える。,,R04.03.P,自分の通常フォロワー1体だけ破壊され墓場数が1増える,R04.03.N,未破壊でダメージを受けただけなら増えない
+R04.02,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,場のカード,2026-12-09,,各プレイヤーの場の上限は5。,,R04.02.P,4枠使用中なら通常フォロワーで5枠目を使用,R04.02.N,満杯で通常フォロワーを6体目として出すのは不可
+R04.03,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,墓場・破壊,2026-12-09,,墓場数は消費済みカードを数える資源。通常のフォロワー破壊で増える。,,R04.03.P,自分の通常フォロワー1体だけ破壊され墓場数が1増える,R04.03.N,未破壊でダメージを受けただけなら増えない
 R04.04,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,生成・場に出す,2026-12-09,R04.02,生成して場に置く処理では、空き枠を超えた分は場にも墓場数にも加わらない。,,R04.04.P,空き1枠で2体生成すると1体が場に出る,R04.04.N,出なかった1体で墓場数が増えたら失敗
-R04.05,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,スペル・墓場,2026-12-09,,通常のスペルは手札から使用され、使用によって墓場数が増える。,,R04.05.P,通常スペル1枚使用で墓場数が1増える,R04.05.N,使用済み通常スペルが場の1枠を占有したら失敗
-R05.01,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,ターン開始 / カードをプレイ,2026-12-09,R03.01 R03.03,自ターンに手札から通常コストを残PPで支払って使う。,,R05.01.P,残2でコスト2を使うと残0,R05.01.N,残1で同じカードを選ぶ候補は出ない
-R05.02,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,選ぶ,2026-12-09,R05.01 R10.01,対象指定スペルには規定数の選択が必要。選択型ファンファーレは選べる数だけで本体をプレイ可能。,,R05.02.P,空き枠とPPあり、対象0で選択型ファンファーレ本体をプレイ可能,R05.02.N,対象2体必須のスペルで候補1体ならプレイ不可
+R04.05,verified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,スペル・墓場,2026-12-09,,通常のスペルは手札から使用され、使用によって墓場数が増える。,,R04.05.P,通常スペル1枚使用で墓場数が1増える,R04.05.N,使用済み通常スペルが場の1枠を占有したら失敗
+R05.01,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,ターン開始 / カードをプレイ,2026-12-09,R03.01 R03.03,自ターンに手札から通常コストを残PPで支払って使う。,,R05.01.P,残2でコスト2を使うと残0,R05.01.N,残1で同じカードを選ぶ候補は出ない
+R05.02,implemented,no,https://shadowverse-wb.com/ja/help/?tab=tab1,選ぶ,2026-12-09,R05.01 R10.01,対象指定スペルには規定数の選択が必要。選択型ファンファーレは選べる数だけで本体をプレイ可能。,,R05.02.P,空き枠とPPあり、対象0で選択型ファンファーレ本体をプレイ可能,R05.02.N,対象2体必須のスペルで候補1体ならプレイ不可
 R05.03,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,モードの複数選択,2026-12-09,,複数モードを選ぶ場合は異なる選択肢を選ぶ。,,R05.03.P,3候補から2つでAとCを指定,R05.03.N,Aを2回指定したら拒否
-R06.01,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,攻撃,2026-12-09,,通常フォロワーは出た次の自ターンから原則1ターン1回、敵リーダーまたは敵フォロワーを攻撃できる。,,R06.01.P,前ターンからいる未攻撃個体が敵リーダーを攻撃,R06.01.N,出たターンの通常攻撃と2回目の通常攻撃は候補外
-R06.02,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,攻撃・体力,2026-12-09,R06.01 R04.03,両フォロワーの通常交戦で双方の攻撃力分を相手に与え、体力0の個体は破壊。,,R06.02.P,能力なし2/2同士の交戦後に双方が場を離れる,R06.02.N,片方を先に除去して反撃分を消したら失敗
-R06.03,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,アミュレット,2026-12-09,R06.01,アミュレットには攻撃宣言も通常攻撃の標的指定もできない。,,R06.03.P,他に有効な敵フォロワーがいればそちらを指定可能,R06.03.N,敵アミュレットを通常攻撃の標的にしたら拒否
+R06.01,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,攻撃,2026-12-09,,通常フォロワーは出た次の自ターンから原則1ターン1回、敵リーダーまたは敵フォロワーを攻撃できる。,,R06.01.P,前ターンからいる未攻撃個体が敵リーダーを攻撃,R06.01.N,出たターンの通常攻撃と2回目の通常攻撃は候補外
+R06.02,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,攻撃・体力,2026-12-09,R06.01 R04.03,両フォロワーの通常交戦で双方の攻撃力分を相手に与え、体力0の個体は破壊。,,R06.02.P,能力なし2/2同士の交戦後に双方が場を離れる,R06.02.N,片方を先に除去して反撃分を消したら失敗
+R06.03,verified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,アミュレット,2026-12-09,R06.01,アミュレットには攻撃宣言も通常攻撃の標的指定もできない。,,R06.03.P,他に有効な敵フォロワーがいればそちらを指定可能,R06.03.N,敵アミュレットを通常攻撃の標的にしたら拒否
 R06.90,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,攻撃・進化,2026-12-09,R06.01 R07.04,,攻撃済み個体を同ターンに手動進化・超進化させた後の残り攻撃権。,,,,
-R07.01,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,EP・SEP,2026-12-09,,各プレイヤーのポイント初期値はEP2・SEP2。,,R07.01.P,両席とも2種類を各2で開始,R07.01.N,EPとSEPが同一プール2点なら失敗
-R07.02,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,進化,2026-12-09,R06.01 R07.01,通常の手動進化は先攻5・後攻4から。EP1を使い標準+2/+2、登場ターンでも敵フォロワーへ攻撃可能。,,R07.02.P,後攻4で通常2/2が4/4となり登場直後でも敵フォロワーを攻撃可能,R07.02.N,後攻3・先攻4では不可。登場直後のリーダー攻撃権は付かない
-R07.03,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,超進化,2026-12-09,R06.01 R07.01,通常の手動超進化は先攻7・後攻6から。SEP1で標準+3/+3、登場ターンの敵フォロワー攻撃可。,,R07.03.P,後攻6で2/2が5/5となり敵フォロワーを攻撃可能,R07.03.N,後攻5・先攻6では手動超進化不可
-R07.04,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化・超進化,2026-12-09,R07.02 R07.03,EP/SEP消費による強化は合わせて自ターンに1回。,,R07.04.P,EPを使った次の自ターンに解禁済みならSEPを使える,R07.04.N,同一ターンに別個体へEP→SEPまたはSEP→EPは不可
-R07.05,specified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,超進化・耐性,2026-12-09,R07.03 R06.02,超進化個体の被ダメージ0と能力破壊耐性はその所有側の自ターン中に働く（支配移転なし）。,,R07.05.P,自分が攻撃した際に受ける通常反撃ダメージは0,R07.05.N,相手ターンの通常被ダメージまで0なら失敗
-R07.06,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,超進化・攻撃破壊,2026-12-09,R07.03 R06.02,超進化個体が攻撃して交戦相手を破壊すると敵リーダーへ1点。攻撃中に能力で破壊した場合も含む。,,R07.06.P,通常戦闘で攻撃対象を倒し敵リーダー20→19,R07.06.N,攻撃対象が生存したのに追加1点なら失敗
-R07.07,specified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化,2026-12-09,R07.02,通常進化済みの個体に再度の通常進化はできない。,,R07.07.P,同じ場の別の進化前個体は次ターンEPがあれば候補,R07.07.N,進化済み個体を次ターンにEPで再進化させたら失敗
+R07.01,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,EP・SEP,2026-12-09,,各プレイヤーのポイント初期値はEP2・SEP2。,,R07.01.P,両席とも2種類を各2で開始,R07.01.N,EPとSEPが同一プール2点なら失敗
+R07.02,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,進化,2026-12-09,R06.01 R07.01,通常の手動進化は先攻5・後攻4から。EP1を使い標準+2/+2、登場ターンでも敵フォロワーへ攻撃可能。,,R07.02.P,後攻4で通常2/2が4/4となり登場直後でも敵フォロワーを攻撃可能,R07.02.N,後攻3・先攻4では不可。登場直後のリーダー攻撃権は付かない
+R07.03,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,超進化,2026-12-09,R06.01 R07.01,通常の手動超進化は先攻7・後攻6から。SEP1で標準+3/+3、登場ターンの敵フォロワー攻撃可。,,R07.03.P,後攻6で2/2が5/5となり敵フォロワーを攻撃可能,R07.03.N,後攻5・先攻6では手動超進化不可
+R07.04,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化・超進化,2026-12-09,R07.02 R07.03,EP/SEP消費による強化は合わせて自ターンに1回。,,R07.04.P,EPを使った次の自ターンに解禁済みならSEPを使える,R07.04.N,同一ターンに別個体へEP→SEPまたはSEP→EPは不可
+R07.05,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,超進化・耐性,2026-12-09,R07.03 R06.02,超進化個体の被ダメージ0と能力破壊耐性はその所有側の自ターン中に働く（支配移転なし）。,,R07.05.P,自分が攻撃した際に受ける通常反撃ダメージは0,R07.05.N,相手ターンの通常被ダメージまで0なら失敗
+R07.06,implemented,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,超進化・攻撃破壊,2026-12-09,R07.03 R06.02,超進化個体が攻撃して交戦相手を破壊すると敵リーダーへ1点。攻撃中に能力で破壊した場合も含む。,,R07.06.P,通常戦闘で攻撃対象を倒し敵リーダー20→19,R07.06.N,攻撃対象が生存したのに追加1点なら失敗
+R07.07,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化,2026-12-09,R07.02,通常進化済みの個体に再度の通常進化はできない。,,R07.07.P,同じ場の別の進化前個体は次ターンEPがあれば候補,R07.07.N,進化済み個体を次ターンにEPで再進化させたら失敗
 R07.90,unknown,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,進化・超進化,2026-12-09,R07.04,,進化済み個体を後のターンにSEPで手動超進化する可否の明文。通常の再進化禁止と区別して照合する。,,,,
 R08.01,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,体力アイコン・勝敗,2026-12-09,,通常リーダーは体力20で開始。片側だけが0に達すればその側が敗北。,,R08.01.P,相手残1に1点で自分が勝利,R08.01.N,相手残2に1点で終局したら失敗
 R08.02,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,デッキ,2026-12-09,R03.02,通常は空の山札から引こうとした側が敗北。,,R08.02.P,残0で通常ドローして敗北,R08.02.N,最後の1枚を正常に引いただけでは敗北しない
@@ -45,19 +45,20 @@ R08.03,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,お互い�
 R08.04,verified,yes,https://shadowverse-wb.com/ja/help/?tab=tab1,上限ターン,2026-12-09,R03.01,後攻の第40ターンが決着なく終わると両者敗北。,,R08.04.P,両者生存で後攻40終了なら両者に敗北を記録,R08.04.N,先攻40終了だけではこの敗北を記録しない
 R08.05,verified,yes,https://shadowverse-wb.com/ja/system/cardbattle/battle/,メニューボタン,2026-12-09,,リタイアしたプレイヤーが敗北する。,,R08.05.P,生存中に投了した側の敗北を記録,R08.05.N,単なるターン終了を投了として扱わない
 R08.90,unknown,yes,https://shadowverse-wb.com/ja/usersupport/?tab=2,勝敗判定,2026-12-09,R07.06 R08.01,,超進化の追加1点と破壊処理の間の終局チェック位置。複数勝敗条件の優先関係は確認できた個別事例ごとに扱う。,,,,
-R09.01,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,突進・疾走,2026-12-09,R06.01,登場ターンの突進は対フォロワー、疾走はリーダーも候補。,,R09.01.P,疾走持ちがそのターンに敵リーダーを攻撃,R09.01.N,突進だけで登場直後にリーダーを選べたら失敗
-R09.02,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,守護,2026-12-09,R06.01,有効な守護があるときは攻撃対象が守護に制限される。潜伏・威圧との併有で守護は無効。,,R09.02.P,有効な守護2体ならどちらも対象にできる,R09.02.N,守護が有効なのにリーダーを選べたら失敗
-R09.03,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,オーラ,2026-12-09,R05.02,相手の選択から除外されるがランダム対象に当たり得る。,,R09.03.P,唯一の敵がオーラでもランダム処理の対象になり得る,R09.03.N,相手の選択型効果にその個体を提示したら失敗
-R09.04,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,バリア,2026-12-09,,次の被ダメージを0にして一度で失う。,,R09.04.P,バリア1枚に通常3点を2回与えると2回目は通る,R09.04.N,1回目の3点で体力が減れば失敗
-R10.01,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,ファンファーレ・ラストワード,2026-12-09,,前者は手札からプレイして登場、後者は破壊が契機。,,R10.01.P,手札から通常プレイした本体のファンファーレが誘発,R10.01.N,直接召喚でファンファーレ、消滅でラストワードが働けば失敗
-R10.02,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,ターン終了ボタンを押した時点,2026-12-09,,終了時誘発の成立条件を終了宣言時点でまとめて判定する。,,R10.02.P,宣言時に成立した終了時能力を待機へ登録,R10.02.N,別の終了時処理で後から条件成立しても新規登録しない
-R10.03,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,進化時・超進化時,2026-12-09,R07.04,EP進化は進化時、SEP超進化は進化時と超進化時の契機。,,R10.03.P,両能力持ちをSEPで超進化して双方を登録,R10.03.N,EP進化で超進化時まで登録したら失敗
+R09.01,verified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,突進・疾走,2026-12-09,R06.01,登場ターンの突進は対フォロワー、疾走はリーダーも候補。,,R09.01.P,疾走持ちがそのターンに敵リーダーを攻撃,R09.01.N,突進だけで登場直後にリーダーを選べたら失敗
+R09.02,implemented,no,https://shadowverse-wb.com/ja/help/?tab=tab1,守護,2026-12-09,R06.01,有効な守護があるときは攻撃対象が守護に制限される。潜伏・威圧との併有で守護は無効。,,R09.02.P,有効な守護2体ならどちらも対象にできる,R09.02.N,守護が有効なのにリーダーを選べたら失敗
+R09.03,implemented,no,https://shadowverse-wb.com/ja/help/?tab=tab1,オーラ,2026-12-09,R05.02,相手の選択から除外されるがランダム対象に当たり得る。,,R09.03.P,唯一の敵がオーラでもランダム処理の対象になり得る,R09.03.N,相手の選択型効果にその個体を提示したら失敗
+R09.04,implemented,no,https://shadowverse-wb.com/ja/help/?tab=tab1,バリア,2026-12-09,,次の被ダメージを0にして一度で失う。,,R09.04.P,バリア1枚に通常3点を2回与えると2回目は通る,R09.04.N,1回目の3点で体力が減れば失敗
+R09.90,unknown,no,https://shadowverse-wb.com/ja/help/?tab=tab1,ドレイン,2026-12-11,R06.02,,戦闘ダメージが対象の残り体力を超えた場合の回復量を境界値で確認する。,,,,
+R10.01,implemented,no,https://shadowverse-wb.com/ja/help/?tab=tab1,ファンファーレ・ラストワード,2026-12-09,,前者は手札からプレイして登場、後者は破壊が契機。,,R10.01.P,手札から通常プレイした本体のファンファーレが誘発,R10.01.N,直接召喚でファンファーレ、消滅でラストワードが働けば失敗
+R10.02,implemented,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,ターン終了ボタンを押した時点,2026-12-09,,終了時誘発の成立条件を終了宣言時点でまとめて判定する。,,R10.02.P,宣言時に成立した終了時能力を待機へ登録,R10.02.N,別の終了時処理で後から条件成立しても新規登録しない
+R10.03,implemented,no,https://shadowverse-wb.com/ja/help/?tab=tab1,進化時・超進化時,2026-12-09,R07.04,EP進化は進化時、SEP超進化は進化時と超進化時の契機。,,R10.03.P,両能力持ちをSEPで超進化して双方を登録,R10.03.N,EP進化で超進化時まで登録したら失敗
 R11.01,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,カウントダウン,2026-12-09,R04.03,標準のカウントダウンアミュレットは自ターン開始で1減り、0で破壊。,,R11.01.P,カウント1から開始して破壊,R11.01.N,相手のターン開始で自分のカウントを減らしたら失敗
 R11.02,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,アクト,2026-12-09,R03.01,場のアクト持ちアミュレットの通常起動は自ターンに1回。,,R11.02.P,前ターンから場にあり条件を満たす未起動個体で1回起動,R11.02.N,同じ個体で同ターン2回目を受け付けたら失敗
 R12.01,specified,no,https://shadowverse-wb.com/ja/system/cardbattle/battle/,リーダーエリア,2026-12-09,,クレストと信仰の収容枠は合算5。,,R12.01.P,クレスト4・信仰1で満杯,R12.01.N,それぞれ独立5枠として6個保持したら失敗
 R12.02,specified,no,https://shadowverse-wb.com/ja/help/?tab=tab1,クレスト・信仰,2026-12-09,R12.01,同名クレストは各エリアで重複しない。信仰持ちを編成すると開始時に対応する信仰を置き、同名信仰も重複しない。,,R12.02.P,同名信仰持ち2枚の構築で該当枠は1つ,R12.02.N,同名クレスト2つを同一エリアに保持したら失敗
 R12.90,unknown,no,https://shadowverse-wb.com/ja/help/?tab=tab1,リーダーエリア,2026-12-09,R12.02,,満杯で付与した場合の同名更新・置換・失敗の優先順。,,,,
-R16.01,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,一連の能力の処理の間,2026-12-09,,一連の能力解決中に新しく働いた能力は、その処理の途中に割り込まない。,,R16.01.P,効果Aの前半でB誘発→A後半の後にB解決,R16.01.N,Aの前半と後半の間にBを解決したら失敗
+R16.01,verified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,一連の能力の処理の間,2026-12-09,,一連の能力解決中に新しく働いた能力は、その処理の途中に割り込まない。,,R16.01.P,効果Aの前半でB誘発→A後半の後にB解決,R16.01.N,Aの前半と後半の間にBを解決したら失敗
 R16.02,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,クレストのターン開始時能力・通常ドロー,2026-12-09,R03.02 R12.01,開始時クレストの効果は通常ドローに先行する。,,R16.02.P,開始時の手札変更を処理してから通常ドロー,R16.02.N,通常ドローしたカードを先行する手札変更の対象にしたら失敗
 R16.03,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,ターン開始時のクレストと場のカウントダウン,2026-12-09,R12.01 R11.01,FAQの開始処理ではクレストの手札変更が場のカウントダウンによる破壊・ドローに先行。,,R16.03.P,クレストで既存手札を変更した後にアミュレットから引く,R16.03.N,後から引いたカードまで変更したら失敗
 R16.04,specified,no,https://shadowverse-wb.com/ja/usersupport/?tab=2,グリームニルとマーウィンの終了時クレスト,2026-12-09,R10.02 R12.01,同じ側が持つFAQの2種の終了時クレストは獲得順に解決する。,,R16.04.P,Aを得てからBを得た場合はAが先,R16.04.N,取得順を逆にしても固定カードID順でAが先なら失敗

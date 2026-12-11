@@ -35,6 +35,8 @@ M1.2 の部品単位のテストと版別台帳の対応は [M1.2 エンジン�
 
 正式ルール参照プロファイルの必須裁定は版ごとに固定する。裁定の依存閉包に加え、同一版で検証された記録と、同じ版・同じ裁定IDに対応するエンジン提供の実行実装を必要とする。CLIでは `svlab rules-status` で照会する。
 
+カード使用・戦闘・進化・効果の実装範囲、検証済み裁定、部分実装と停止条件は [M1.3検証記録](M1_3_BATTLE.md) を参照。
+
 ## 4. 状態・行動・処理
 - `GameState` は両者の状態、各zone、所有者/コントローラ、カードinstance ID、元定義ID、変化値・期限・攻撃回数、leader effects、turn/phase、pending choice、event queue、RNG、termination を保持。原カード定義はimmutable。デッキ定義とゲーム中の山札を分離。
 - `GameEngine.new_game(config, decks, seed)`, `legal_actions(state, actor)`, `apply(state, action)->Transition`, `observe(state, actor)->Observation`, `state_hash`, `replay`。非合法actionで状態・乱数を変更しない。snapshot/cloneで探索可能。

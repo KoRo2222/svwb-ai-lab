@@ -8,6 +8,7 @@ from importlib.resources import files
 from json import dumps
 from typing import NoReturn
 
+from .battle import BattleRules
 from .rules import RuleRequirement, Ruleset, RuleStatus, UnsupportedRulesError
 
 OFFICIAL_RULESET_ID = "wb-constructed"
@@ -66,6 +67,10 @@ class OfficialProfile:
     initial_ep: int
     initial_sep: int
     turn_limit: int
+
+    @property
+    def battle_rules(self) -> BattleRules:
+        return BattleRules(self.field_limit, self.initial_ep, self.initial_sep, (5, 4), (7, 6))
 
     def require_start(self, card_rules: frozenset[str] = frozenset()) -> NoReturn:
         if self != official_profile():
@@ -155,6 +160,8 @@ def official_report() -> str:
                 "pp_cap": rules.resource_cap,
                 "initial_ep": profile.initial_ep,
                 "initial_sep": profile.initial_sep,
+                "evolve_turns": profile.battle_rules.evolve_turns,
+                "super_evolve_turns": profile.battle_rules.super_evolve_turns,
                 "turn_limit": profile.turn_limit,
             },
             "coverage": {
