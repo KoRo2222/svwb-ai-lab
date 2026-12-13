@@ -27,6 +27,10 @@ uv run --locked svlab rule-preview turn-limit
 
 `uv run --locked svlab battle-preview --help` で、カード使用・交戦・進化・効果などの検証シナリオを確認できます。`uv run --locked svlab battle-preview combat` は交戦前後の指定席の観測と日本語のイベントログを表示します。 [M1.3の対応範囲](docs/M1_3_BATTLE.md)
 
+`uv run --locked svlab battle-preview all --format summary` は自作盤面の結果を一覧表示します。`all` を `extra-choice`、`super-combat`、`super-lethal`、`post-attack` などに置き換えると、個別の盤面・合法行動・裁定確認待ちの理由を確認できます。`--format json` は既定の詳細出力です。
+
+`direct-summon`、`transform`、`clash-barrier`、`super-barrier` では、直接召喚の発動時点、変身、交戦時のバリア消費、超進化の追加1点が防がれる状態を確認できます。 [対応範囲と手動確認計画](docs/M1_3_BATTLE.md)
+
 ## 開発環境
 
 Windows x64 または Ubuntu x64、CPython 3.12、uv 0.10.6 を使用します。uv は既存の互換 Python を利用できます。GitHub Actions は CPU 上で同じチェックを実行します。

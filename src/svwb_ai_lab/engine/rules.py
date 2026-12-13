@@ -7,7 +7,7 @@ from enum import StrEnum
 from graphlib import TopologicalSorter
 from types import MappingProxyType
 
-from . import battle, transitions
+from . import battle, choices, transitions, zones
 from .effects import Resolution
 from .model import CardDefinition
 
@@ -154,12 +154,14 @@ _BASIC_TRANSITIONS: Mapping[str, Callable[..., object]] = MappingProxyType(
         "R04.01": transitions.draw_one,
         "R04.02": battle.play_actions,
         "R04.03": Resolution.destroy_followers,
+        "R04.04": Resolution._summon,
         "R04.05": battle.apply_battle_action,
         "R05.01": battle.apply_battle_action,
         "R05.02": battle.play_actions,
         "R06.01": battle.attack_actions,
         "R06.02": battle.apply_battle_action,
         "R06.03": battle.attack_actions,
+        "R06.04": battle.apply_battle_action,
         "R07.01": battle.assign_evolution_points,
         "R07.02": battle.apply_battle_action,
         "R07.03": battle.apply_battle_action,
@@ -169,16 +171,20 @@ _BASIC_TRANSITIONS: Mapping[str, Callable[..., object]] = MappingProxyType(
         "R07.07": battle.evolution_actions,
         "R08.01": transitions.leader_health_outcome,
         "R08.02": transitions.empty_draw_outcome,
+        "R08.03": Resolution.damage_leaders,
         "R08.04": transitions.close_turn,
         "R08.05": transitions.concede,
         "R09.01": battle.attack_actions,
         "R09.02": battle.attack_actions,
-        "R09.03": battle.play_actions,
+        "R09.03": choices.enemy_followers,
         "R09.04": Resolution.damage_follower,
         "R10.01": battle.apply_battle_action,
         "R10.02": battle.resolve_turn_abilities,
         "R10.03": battle.apply_battle_action,
+        "R15.01": Resolution._transform,
+        "R15.02": zones.resolve_direct_summon,
         "R16.01": Resolution.resolve,
+        "R16.05": battle._attack_windows,
     }
 )
 _IMPLEMENTATIONS: Mapping[tuple[str, str, str], Callable[..., object]] = MappingProxyType(

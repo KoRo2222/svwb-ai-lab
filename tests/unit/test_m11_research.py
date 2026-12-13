@@ -29,6 +29,7 @@ def test_rulings_link_to_categories_evidence_and_case_specs() -> None:
         url = urlsplit(row["source_url"])
         assert url.scheme == "https" and url.hostname == "shadowverse-wb.com", key
         assert row["source_section"].strip()
+        assert row["milestone"] in {"M1.2", "M1.3", "M1.4", "M1.6"}, key
         checked = date.fromisoformat(row["checked_date"])
         assert checked >= date(2026, 12, 9) and checked.isoformat() == row["checked_date"]
         assert row["status"] in {

@@ -4,6 +4,8 @@ import argparse
 from collections.abc import Sequence
 from importlib.metadata import version
 
+from .engine.battle_preview import SCENARIOS
+
 
 def main(argv: Sequence[str] | None = None) -> int:
     """操作を解析し、引数なしの場合はヘルプを表示する。"""
@@ -46,10 +48,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     battle.add_argument(
         "scenario",
-        choices=("play", "combat", "leader", "evolve", "super-evolve", "keyword", "effect"),
-        help="個別検証する処理",
+        choices=(*SCENARIOS, "all"),
+        help="個別検証する処理（all は全件の結果一覧）",
     )
     battle.add_argument("--seed", type=int, default=7, help="乱数シード")
+    battle.add_argument(
+        "--format",
+        choices=("json", "summary"),
+        default="json",
+        help="出力形式（json は既定、summary は日本語の要約）",
+    )
     options = parser.parse_args(argv)
     if options.command == "engine-preview":
         from .engine.preview import preview
@@ -64,9 +72,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         print(preview_component(options.scenario, options.seed, 0 if options.seat == 0 else 1))
     elif options.command == "battle-preview":
-        from .engine.battle_preview import preview_battle
+        from .engine.battle_preview_display import render_battle_preview
 
-        print(preview_battle(options.scenario, options.seed))
+        output, exit_code = render_battle_preview(
+            options.scenario, options.seed, summary=options.format == "summary"
+        )
+        print(output)
+        return exit_code
     else:
         parser.print_help()
     return 0

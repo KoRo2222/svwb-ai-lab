@@ -31,7 +31,9 @@
 
 分類索引の R01–R17 は分野全体の調査バックログ。個別の対応状態は版別台帳の行で判断する。裁定ID、出典、依存関係、ケースの整合を静的テストで検査し、後続の実装で同じケースに対応するエンジンテストを実行する。
 
-M1.2 の部品単位のテストと版別台帳の対応は [M1.2 エンジン基盤](M1_2_ENGINE.md) を参照。自作fixtureでの検証は、公式の版別裁定を `verified` に昇格させる根拠から外す。
+版別台帳の `milestone` は個別処理の一次担当を示す。正式対戦の要件は `sample_required` と依存関係で扱う。変更時は根拠・実装・正負テストを対象版に照合し、個別の互換範囲と正式対戦の統合受入を両方記録する。
+
+M1.2 の部品単位のテストと版別台帳の対応は [M1.2 エンジン基盤](M1_2_ENGINE.md) を参照。個別裁定の `verified` には、対象版の公式根拠、同版の実装登録、共通処理で実行した正負テストを必要とする。自作盤面で対象版の挙動を再現した正負テストを使える。検証専用ルールの挙動だけでは昇格できない。
 
 正式ルール参照プロファイルの必須裁定は版ごとに固定する。裁定の依存閉包に加え、同一版で検証された記録と、同じ版・同じ裁定IDに対応するエンジン提供の実行実装を必要とする。CLIでは `svlab rules-status` で照会する。
 
@@ -41,6 +43,7 @@ M1.2 の部品単位のテストと版別台帳の対応は [M1.2 エンジン�
 - `GameState` は両者の状態、各zone、所有者/コントローラ、カードinstance ID、元定義ID、変化値・期限・攻撃回数、leader effects、turn/phase、pending choice、event queue、RNG、termination を保持。原カード定義はimmutable。デッキ定義とゲーム中の山札を分離。
 - `GameEngine.new_game(config, decks, seed)`, `legal_actions(state, actor)`, `apply(state, action)->Transition`, `observe(state, actor)->Observation`, `state_hash`, `replay`。非合法actionで状態・乱数を変更しない。snapshot/cloneで探索可能。
 - Action種類: MULLIGAN（部分集合または段階選択）、PLAY、ATTACK、EVOLVE、SUPER_EVOLVE、EXTRA_PP、ACT、CHOOSE_TARGET、CHOOSE_OPTION、END_TURN、CONCEDE。追加選択はpending decisionとして表現、選択中に通常行動を混在させない。複数対象・モード・手札/墓場等も表現できる型。全合法候補を返し、無断で上限切り詰め禁止。
+- 現在の追加選択APIは `SELECT` で公開盤面の相手フォロワーを選ぶ。未確認の合法性に依存する候補は裁定IDつきの `blocked_actions` に掲示する。観測とログの公開時点は [ADR 0002](adr/0002-headless-transitions.md#m13-での適用) を参照。
 - 処理はイベント駆動。宣言、コスト/対象確定、実行、状態基準処理、誘発登録・解決、勝敗確認の境界を公式裁定ごとに定義する。単純なFIFOを全裁定に適用するとは限らない。公式FAQの途中誘発が一連の解決へ割り込まない旨を出発点に個別テストを作る。置換/予防・常在効果のレイヤーと依存関係を明示。ランダムはengine専用RNGで管理。
 - 実ゲームのUI制限時間はローカル研究環境では再現対象外。安全なaction/event/node/time上限は運用上の打ち切りでありゲームの引分と区別。無限ループ疑い・未知裁定はエラーとして記録。
 - リプレイ: ruleset/catalog/deck hash、seed、action/events、state hashes、schema version、終了理由。非公開情報を含む完全ログはローカル限定、公開観測ログは別形式。

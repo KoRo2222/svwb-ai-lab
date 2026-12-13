@@ -6,10 +6,12 @@ from .battle import (
     BattleRules,
     apply_battle_action,
     assign_evolution_points,
+    blocked_battle_actions,
     legal_battle_actions,
     resolve_turn_abilities,
 )
-from .effects import BattleUnsupportedError, turn_abilities
+from .choices import action_targets_are_valid, choice_actions
+from .effects import BattleUnsupportedError, resume_choice, turn_abilities
 from .model import (
     Action,
     ActionKind,
@@ -49,6 +51,9 @@ class IllegalActionError(ValueError):
 
 def card_view(card: CardInstance) -> CardView:
     definition = card.definition
+    keywords = definition.keywords - {Keyword.BARRIER}
+    if card.has_barrier:
+        keywords |= {Keyword.BARRIER}
     return CardView(
         definition.card_id,
         definition.revision,
@@ -60,8 +65,8 @@ def card_view(card: CardInstance) -> CardView:
         tuple(
             sorted(
                 keyword
-                for keyword in definition.keywords
-                if not (card.barrier_used and keyword == Keyword.BARRIER)
+                for keyword in keywords
+                if not (card.stealth_lost and keyword == Keyword.STEALTH)
             )
         ),
         card.evolution,
@@ -81,6 +86,7 @@ def player_view(player: PlayerState) -> PlayerView:
         tuple(card_view(card) for card in player.board),
         player.ep,
         player.sep,
+        player.barrier,
     )
 
 
@@ -103,7 +109,10 @@ class GameEngine:
         )
         ruleset.require(required)
         if self.battle_rules is None and any(
-            card.kind != CardKind.FOLLOWER or card.abilities or card.keywords
+            card.kind != CardKind.FOLLOWER
+            or card.abilities
+            or card.keywords
+            or card.direct_summon_turn
             for group in cards_by_seat
             for card in group
         ):
@@ -128,6 +137,14 @@ class GameEngine:
             raise MatchUnavailableError(f"検証盤面でこの用途の対戦は開始できません（{purpose}）")
         ruleset.require(ruleset.match_rules)
         opening = self.prepare_opening(decks, seed)
+        if any(
+            card.definition.direct_summon_turn is not None
+            for player in opening.players
+            for card in (*player.hand, *player.deck)
+        ):
+            raise BattleUnsupportedError(
+                "R16.92", "直接召喚の全体順を使う対戦。個別の発動窓のみ対応"
+            )
         return self._start_turn(opening, opening.active)
 
     def _fixture_ruleset(self, decks: tuple[Deck, Deck]) -> Ruleset:
@@ -146,6 +163,18 @@ class GameEngine:
 
     def legal_actions(self, state: GameState, actor: Seat) -> tuple[Action, ...]:
         self._check_viewpoint(state, actor)
+        if state.continuation is not None:
+            if actor == state.continuation.actor:
+                return (
+                    *choice_actions(state, actor),
+                    Action(
+                        actor,
+                        state.decision,
+                        ActionKind.CONCEDE,
+                        choice_step=state.continuation.step,
+                    ),
+                )
+            return (Action(actor, state.decision, ActionKind.CONCEDE),)
         if state.phase != Phase.TURN:
             return ()
         concede = Action(actor, state.decision, ActionKind.CONCEDE)
@@ -157,6 +186,13 @@ class GameEngine:
         return (concede,)
 
     def apply(self, state: GameState, action: Action) -> Transition:
+        if (
+            type(action.decision) is not int
+            or type(action.choice_step) is not int
+            or not isinstance(action.kind, ActionKind)
+            or not action_targets_are_valid(action)
+        ):
+            raise IllegalActionError("行動の決定番号、種別、または対象が無効です")
         if self.battle_rules is not None and action.kind in (
             ActionKind.PLAY,
             ActionKind.ATTACK,
@@ -167,9 +203,20 @@ class GameEngine:
             return apply_battle_action(state, self.battle_rules, action)
         if action not in self.legal_actions(state, action.actor):
             raise IllegalActionError("現在の決定ではこの行動を選べません")
+        if action.kind == ActionKind.SELECT:
+            return resume_choice(state, action)
         if action.kind == ActionKind.CONCEDE:
-            return concede(state, action.actor)
-        ending = resolve_turn_abilities(state, Trigger.TURN_END) if self.battle_rules else None
+            public_state = (
+                state
+                if state.continuation is None
+                else replace(state, phase=Phase.TURN, continuation=None)
+            )
+            return concede(public_state, action.actor)
+        ending = (
+            resolve_turn_abilities(state, Trigger.TURN_END, self.battle_rules.field_limit)
+            if self.battle_rules
+            else None
+        )
         if ending is None:
             return self._start_turn(state, other_seat(state.active))
         if ending.state.phase == Phase.FINISHED:
@@ -181,16 +228,27 @@ class GameEngine:
 
     def observe(self, state: GameState, actor: Seat) -> Observation:
         actions = self.legal_actions(state, actor)
+        blocked = (
+            blocked_battle_actions(state, self.battle_rules, actor) if self.battle_rules else ()
+        )
+        phase = state.phase
+        visible = state
+        if state.continuation is not None:
+            if actor == state.continuation.actor:
+                visible = state.continuation.staged
+            else:
+                phase = Phase.TURN
         return Observation(
             actor,
             state.active,
-            state.phase,
+            phase,
             state.decision,
-            (player_view(state.players[0]), player_view(state.players[1])),
-            tuple(card_view(card) for card in state.players[actor].hand),
+            (player_view(visible.players[0]), player_view(visible.players[1])),
+            tuple(card_view(card) for card in visible.players[actor].hand),
             actions,
             state.outcome,
             state.simulation_stop,
+            blocked,
         )
 
     def interrupt(self, state: GameState, reason: SimulationStop) -> GameState:
@@ -199,7 +257,11 @@ class GameEngine:
         if state.phase in (Phase.FINISHED, Phase.INTERRUPTED):
             raise ValueError("対戦またはシミュレーションはすでに終了しています")
         return replace(
-            state, phase=Phase.INTERRUPTED, simulation_stop=reason, mulligan_selections=(None, None)
+            state,
+            phase=Phase.INTERRUPTED,
+            simulation_stop=reason,
+            mulligan_selections=(None, None),
+            continuation=None,
         )
 
     def observe_events(self, events: tuple[Event, ...], actor: Seat) -> tuple[ObservedEvent, ...]:
@@ -210,6 +272,7 @@ class GameEngine:
                 card_view(card) if card is not None else None,
                 event.amount,
                 event.target,
+                event.amounts,
             )
             for event in events
             for card in (
