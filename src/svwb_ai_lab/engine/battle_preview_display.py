@@ -110,7 +110,7 @@ def _observation(label: str, view: Observation) -> list[str]:
     return lines
 
 
-def _summary(result: BattlePreview) -> str:
+def summary_text(result: BattlePreview) -> str:
     lines = [_FIXTURE, *_observation("行動前", result.before)]
     if result.scenario == "direct-summon":
         lines.append("指定した直接召喚の発動時点を解決")
@@ -140,7 +140,7 @@ def _summary(result: BattlePreview) -> str:
     return "\n".join(lines)
 
 
-def _json_result(result: BattlePreview) -> dict[str, object]:
+def json_result(result: BattlePreview) -> dict[str, object]:
     steps = [{"action_id": action.action_id, **asdict(action)} for action in result.steps]
     return {
         "profile": "component_fixture",
@@ -172,9 +172,9 @@ def render_battle_preview(scenario: str, seed: int, *, summary: bool) -> tuple[s
             )
             return output, 1
         output = (
-            _summary(result)
+            summary_text(result)
             if summary
-            else dumps(_json_result(result), ensure_ascii=False, indent=2)
+            else dumps(json_result(result), ensure_ascii=False, indent=2)
         )
         return output, 0
     lines = [_FIXTURE]

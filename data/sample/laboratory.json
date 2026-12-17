@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "pack_id": "laboratory",
+  "pack_version": 1,
+  "ruleset_id": "wb-constructed",
+  "ruleset_revision": "20261209-r1",
+  "effective_date": "2026-12-17",
+  "source_note": "SVWB AI Lab 自作検証用カード",
+  "usage_terms": "独自サンプル。ローカルでの検証・デモ用",
+  "visibility": "sample",
+  "cards": [
+    {
+      "id": "spark",
+      "revision": 1,
+      "name": "火花の試験",
+      "copy_group": "spark",
+      "class_id": "neutral",
+      "type": "spell",
+      "cost": 1,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "spell",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen_follower",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assemble",
+      "revision": 1,
+      "name": "人形の組み立て",
+      "copy_group": "assemble",
+      "class_id": "neutral",
+      "type": "spell",
+      "cost": 1,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "spell",
+          "effects": [
+            {
+              "op": "summon",
+              "target": "own_board",
+              "amount": 2,
+              "card": {
+                "id": "doll",
+                "revision": 1,
+                "token": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doll",
+      "revision": 1,
+      "name": "工房の人形",
+      "copy_group": "doll",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": true,
+      "keywords": [
+        "rush"
+      ]
+    },
+    {
+      "id": "soften",
+      "revision": 1,
+      "name": "軟化の試験",
+      "copy_group": "soften",
+      "class_id": "neutral",
+      "type": "spell",
+      "cost": 1,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "spell",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "chosen_follower",
+              "amount": 1,
+              "card": {
+                "id": "doll",
+                "revision": 1,
+                "token": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "revision": 1,
+      "name": "ひらめきの試験",
+      "copy_group": "idea",
+      "class_id": "neutral",
+      "type": "spell",
+      "cost": 1,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "spell",
+          "effects": [
+            {
+              "op": "draw",
+              "target": "own_leader",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "chosen_follower",
+              "amount": 2,
+              "selection": {
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maker",
+      "revision": 1,
+      "name": "工房の細工師",
+      "copy_group": "maker",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "fanfare",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_leader",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "target": "own_leader",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "revision": 1,
+      "name": "工房の防盾兵",
+      "copy_group": "guard",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "attack",
+          "effects": [
+            {
+              "op": "grant_barrier",
+              "target": "source_follower",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "revision": 1,
+      "name": "夕暮れの職人",
+      "copy_group": "dusk",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "turn_end",
+          "effects": [
+            {
+              "op": "draw",
+              "target": "own_leader",
+              "amount": 1
+            }
+          ],
+          "leader_health_at_most": 15,
+          "requires_evolution": "evolved"
+        }
+      ]
+    },
+    {
+      "id": "standby",
+      "revision": 1,
+      "name": "工房の待機人形",
+      "copy_group": "standby",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "direct_summon_turn": 7
+    },
+    {
+      "id": "drain",
+      "revision": 1,
+      "name": "工房の吸水機",
+      "copy_group": "drain",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "keywords": [
+        "drain"
+      ]
+    }
+  ]
+}

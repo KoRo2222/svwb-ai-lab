@@ -200,6 +200,35 @@ M1.3は未完了。複数対象・追加選択、条件付き・同時誘発、�
 | `uv run --locked svlab battle-preview clash-barrier --format summary` | バリア付与、防御側の交戦時ダメージ0、その後の相互ダメージを確認 |
 | `git -c core.safecrlf=false diff --check` | 差分の空白エラーなし |
 
+## 2026-12-17 / M1.4　ローカルカード取り込み基盤
+
+開始時点は `main` の `89ac66a`、作業ツリーはクリーン。追跡対象の一覧、典型的な秘密鍵・トークンのパターン、非公開入力とSQLite保存先のignoreを確認した。今回の指示に従いプッシュなし。実運用の承認操作は行わず、承認試験には一時DBだけを使った。
+
+PATH上のuv 0.13.16は指定範囲外。仮想環境のpythonを直接起動した最初の試行ではCLIがPATHになく20件失敗した。仮想環境のScriptsをPATHに入れて150件成功、さらに `uvx --offline uv@0.10.6 run --locked pytest -q --tb=no` で既存150件成功（3.97秒）。以降も指定版を使用した。Pydantic 2.14.3を候補グループから実行依存へ移した。オフラインのロック更新は配布メタデータ不足のため、`uvx --offline uv@0.10.6 lock` で更新。解決したパッケージ版に変更なし。
+
+### 成果と受入
+
+- `src/svwb_ai_lab/cards/` に厳密な版付きスキーマ、参照検証、型付きコンパイル、裁定依存の閉包、個別正負テスト、内容と承認対象のハッシュ、手動承認・原子的な版切替、数値パッチを実装。`cli.py` と既存の盤面表示を接続した。エンジンの正式開始条件と判定処理は変更していない。 [カード仕様](CARDS.md) · [ADR 0003](adr/0003-card-import.md)
+- `data/sample/` に自作JSON計29種。工房5種と測量隊14種は自動試験成功、実験用10種は一括保留。測量隊CSVの構築40枚と照合。一時DBでの承認後も正式対戦は7件で開始拒否。外部定義と既存Python定義の状態・イベント・RNG、抽選時の乱数消費、依存漏れ・参照先保留・循環、保存済み定義と証跡の変更、SQL書込失敗時の履歴保全を検証した。
+- M1.4の自作カード取込基盤と正負fixtureは受入範囲を満たした。実カードの形式別プールR01.05・06は未実装、R01.90は不明。privateは承認不可。試験未登録の能力も保留。M1.2・M1.3およびM1.4全体の完了は保留。分類索引のR17に記録を追加し、個別台帳の昇格なし。76件中 verified 42、implemented 5、specified 10、unknown 19。
+- 開始阻害は R02.90、R02.91、R03.91、R06.90、R07.06、R07.90、R08.90。M1.5は独立した個別盤面のリプレイ、seed・状態ハッシュ再現、Randomの合法行動選択に条件付き移行可能。正式開始と20試合は条件充足まで保留。M1.5は未着手。
+
+### 実行記録
+
+以下の `uv` はすべて `uvx --offline uv@0.10.6` で実行。Windowsローカルで検証した。
+
+| コマンド | 結果 |
+|---|---|
+| `uv run --locked pytest -q --tb=short` | 244件成功、6.37秒。既存150件と新規94件 |
+| `uv run --locked ruff check .` / `uv run --locked ruff format --check .` | 成功、53ファイル整形済み |
+| `uv run --locked mypy` | 34ファイル、エラーなし |
+| `uv lock --check` / `uv pip check` | ロック73件、導入済み20件に不整合なし |
+| `uv run --locked svlab rules-status` / `uv run --locked svlab battle-preview all --format summary` | 実装登録47、正式開始不可。24件中20件成功、4件が想定どおり確認待ち |
+| `uv run --locked svlab cards schema` / `cards validate --file data/sample/workshop.json` / `cards list` | Schema出力、構造検証5件、実運用の承認0件 |
+| `uv run --locked svlab cards import --dry-run --file data/sample/<pack>.json --format json` | workshop・surveyはtested、laboratoryはheld |
+| `uv run --locked svlab cards preview --file data/sample/laboratory.json --card <id> --format json` | idea・assemble・soften・maker・sparkの手札使用に成功 |
+| `git -c core.safecrlf=false diff --check` と新規ファイルの `diff --check --no-index` | 空白エラーなし |
+
 ## セッション記録テンプレート
 - 日付 / タスクID / 状態:
 - 変更ファイル:

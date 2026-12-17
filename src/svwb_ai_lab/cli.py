@@ -20,6 +20,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         version=f"%(prog)s {version('svwb-ai-lab')}",
     )
     commands = parser.add_subparsers(dest="command")
+    from .cards.cli import configure
+
+    configure(
+        commands.add_parser(
+            "cards", help="ローカルカードの検証・承認・個別確認", allow_abbrev=False
+        )
+    )
     engine_preview = commands.add_parser(
         "engine-preview",
         help="自作検証盤面の指定席の観測を表示",
@@ -59,6 +66,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="出力形式（json は既定、summary は日本語の要約）",
     )
     options = parser.parse_args(argv)
+    if options.command == "cards":
+        from .cards.cli import run
+
+        return run(options)
     if options.command == "engine-preview":
         from .engine.preview import preview
 

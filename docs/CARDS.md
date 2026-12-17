@@ -1,5 +1,47 @@
 # カードインポート / DSL / LLM
 
+## M1.4 実装仕様　2026-12-17
+
+以下がスキーマ1の入力仕様。後半の初期構想には将来の拡張が含まれる。実行例は [README](../README.md)、設計比較は [ADR 0003](adr/0003-card-import.md) に記載。
+
+### 形式と検証
+
+1. 取り込み前はローカルのUTF-8 JSON。BOM、重複キー、非整数の数値、未知キー、型変換、上位ディレクトリ指定、UNCパスを拒否する。入力は2 MiB、JSON深さ32、カード2,048種、参照深さ16、1枚16能力・1能力32効果、整数の表記20桁以内に制限する。これらは取り込みの資源制限。カードのゲーム上の数値上限を定めるものではない。
+2. `structured` はPydanticの厳密な構造検証に通った状態。`cards schema` でJSON Schemaを出力できる。パックの `schema_version=1`、`pack_id`、`pack_version`、`ruleset_id`、`ruleset_revision`、`effective_date`、`source_note`、`usage_terms`、`visibility`、`cards` は必須。全カードがパックのスキーマとルール版を共有する。パック版とカードrevisionは正の整数。入力は自作の `sample` または `private`。表示区分・権利情報は利用者が確認する。実カードは必ず `data/local/` 内のprivate入力とする。
+3. カード共通の必須項目は `id, revision, name, copy_group, class_id, type, cost, token`。IDは英小文字始まりの英小文字・数字・下線・ハイフン64文字以内。クラスは対象版7クラスと `neutral`。フォロワーは攻撃力0以上、体力1以上。キーワードは重複不可。スペルとアミュレットには戦闘値やキーワードを指定できない。スペルは使用時能力を1つ持つ。アミュレットは進化・攻撃・交戦時能力を持てない。
+4. `semantic` では対象版、同名グループ、IDの一意性、参照先のID・版・トークン区分、循環、対象と誘発の整合を検査。実装上は内部型生成時の制約も併用し、失敗したパックの中間成果物は返さない。`compiled` は全件を `CardDefinition` に変換できた状態。実行時の許可判定は別に行う。
+
+### DSL 第1版
+
+| 項目 | 記法・制限 |
+|---|---|
+| キーワード | `ward, storm, rush, bane, drain, aura, barrier, intimidate, stealth` を列挙 |
+| 誘発 | `abilities[]` の `trigger` に `spell, fanfare, last_words, evolve, super_evolve, turn_start, turn_end, attack, clash` を指定 |
+| 条件 | 開始・終了時の `leader_health_at_most`、フォロワーの `requires_evolution`（base / evolved / super）。複数指定は両方を要求 |
+| 効果 | `effects[]` に `op, target, amount` を実行順に指定。ダメージ damage、回復 heal、ドロー draw、破壊 destroy、消滅 banish、生成 summon、変身 transform、バリア付与 grant_barrier。後者のうち破壊・消滅・変身・バリアは量1 |
+| 対象 | own_leader / enemy_leader / both_leaders / chosen_follower / attack_opponent / random_enemy_follower / source_follower / own_board。回復とドローはown_leader、生成はown_board、交戦相手は攻撃時・交戦時に限定 |
+| 選択 | 使用時は `chosen_follower` と能力の `target_count`（既定1）。途中選択では効果の `selection` に `minimum, maximum` を指定し `Selection` を生成。上限は対象版の場5。任意選択は最小0 |
+| 参照 | 生成・変身の `card` に `id, revision, token` が必要。参照先は同一パックの場に置ける定義。直接召喚はデッキに入る場のカードの `direct_summon_turn` に正の自ターンを指定。通常の生成と区別 |
+
+### 依存・試験・承認
+
+各種別、キーワード、誘発、条件、効果、対象、選択、参照先から裁定を導出する。例として `assemble` は生成のR04.04に加え、参照先の突進R09.01と生成時のファンファーレの扱いR10.01を必要とする。任意の `required_mechanics` を指定する場合、導出した閉包を全て含める。追加宣言も全て検査する。
+
+- `rules_checked` は既知の依存が対象版の実装登録とverifiedを満たした段階。未登録・未知・未実装・部分実装・異版・単独の裁定根拠が不足する能力は有効化できない。複数誘発、追加選択、開始処理などは不確かな分岐を含めて保守的に判定する。
+- `tested` は個別盤面の自動試験に合格した候補。現在はトークン・直接召喚を含まず、通常上限PPで使用できる能力なしのフォロワーまたはアミュレット、守護・疾走・突進のいずれか1つを持つ通常フォロワー、単独1枚ドローのスペルに限る。使用と支払い、PP不足、満場、登場ターンの攻撃対象、守護、ドロー先、空ドローのうち該当項目を実行する。
+- `held` は裁定または検証不足で承認保留。`rejected` はデータ不正や承認要求の拒否。CLIのdry-runは保留の診断が完了した場合も終了コード0を返す。自動連携では `status` と `eligible` を確認する。入力不正・承認拒否は非ゼロ。`preview` は自作の手札使用だけを試す。候補の先頭、追加選択は最多選択数の先頭を使う。未解決の分岐で停止し、後続ターンの能力や承認を保証しない。
+- `approved` は人が `review_hash` と承認者を指定し、再検証後に全件を一括保存した状態。初期版は1パックが1カタログで、複数パック混合はしない。`cards list` は記録済みの版を一覧表示する。利用時は `catalog.active()` が保存JSONを再検証する。承認DBと入力データはGit対象外に置く。LLMの提案も将来この全工程を通す。
+
+### 固定する情報
+
+JSONキー、カードID、キーワード、宣言裁定をソートし、既定値を補ってUTF-8のSHA-256を求める。能力列と効果列の順序は保持する。内容ハッシュは出典や利用条件を含む。承認対象ハッシュにはさらにコンパイラ版、内部表現、裁定依存、試験IDと判定を含める。承認内容に差があれば改版する。M1.5の記録にはパックID・版、両ハッシュ、ルールID・版、カードrevision、コンパイラ版を固定する。
+
+`CardPatch` は `catalog_hash, card_id, revision, field, old, new, reason` を持つ。現行は単一のcost / attack / health変更だけを新しいカード版・パック版へ適用し、再コンパイルする。参照されるカードの変更には参照元を改版した新パックを要求する。自動承認や自動適用は行わない。
+
+R01.05とR01.06の形式別プール判定は未実装、R01.90の実カード制限一覧は未確認。private入力には3件を要求し、承認を保留する。CSV・画像、継続／置換、任意式、一般の能力付与、効果量パッチは将来の拡張。
+
+## 初期構想と将来の拡張
+
 ## 1. 入力と登録
 公開用 `data/sample/` とローカル `data/local/` を明確に分離。ユーザー提供のJSONを正式入力、CSV（名前/クラス/タイプ/コスト/能力テキストなど）はdraft入力とする。任意のローカル画像を相対パスで参照可能。画像なしでは自作のテキストカードを描画。公式サイト自動取得やクライアント抽出は対象外。カード定義と画像の保存元・利用条件・公開可否をローカルmanifestに記録する。
 

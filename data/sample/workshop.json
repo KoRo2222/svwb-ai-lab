@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "pack_id": "workshop",
+  "pack_version": 1,
+  "ruleset_id": "wb-constructed",
+  "ruleset_revision": "20261209-r1",
+  "effective_date": "2026-12-17",
+  "source_note": "SVWB AI Lab 自作検証用カード",
+  "usage_terms": "独自サンプル。ローカルでの検証・デモ用",
+  "visibility": "sample",
+  "cards": [
+    {
+      "id": "smith",
+      "revision": 1,
+      "name": "工房の鍛冶師",
+      "copy_group": "smith",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false
+    },
+    {
+      "id": "shield",
+      "revision": 1,
+      "name": "工房の衛兵",
+      "copy_group": "shield",
+      "class_id": "neutral",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "keywords": [
+        "ward"
+      ]
+    },
+    {
+      "id": "runner",
+      "revision": 1,
+      "name": "工房の配達員",
+      "copy_group": "runner",
+      "class_id": "swordcraft",
+      "type": "follower",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "token": false,
+      "keywords": [
+        "rush"
+      ]
+    },
+    {
+      "id": "study",
+      "revision": 1,
+      "name": "工房の手引き",
+      "copy_group": "study",
+      "class_id": "neutral",
+      "type": "spell",
+      "cost": 1,
+      "token": false,
+      "abilities": [
+        {
+          "trigger": "spell",
+          "effects": [
+            {
+              "op": "draw",
+              "target": "own_leader",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "revision": 1,
+      "name": "工房の看板",
+      "copy_group": "sign",
+      "class_id": "neutral",
+      "type": "amulet",
+      "cost": 1,
+      "token": false
+    }
+  ]
+}

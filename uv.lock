@@ -772,11 +772,11 @@ wheels = [
 name = "svwb-ai-lab"
 version = "0.1.0"
 source = { editable = "." }
-
-[package.dev-dependencies]
-cards = [
+dependencies = [
     { name = "pydantic", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
 ]
+
+[package.dev-dependencies]
 dashboard = [
     { name = "pandas", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
     { name = "plotly", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
@@ -800,9 +800,9 @@ training = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "pydantic", specifier = "==2.14.3" }]
 
 [package.metadata.requires-dev]
-cards = [{ name = "pydantic", specifier = "==2.14.3" }]
 dashboard = [
     { name = "pandas", specifier = "==2.3.3" },
     { name = "plotly", specifier = "==6.9.0" },

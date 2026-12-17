@@ -2,7 +2,30 @@
 
 カードゲーム開発者がカード性能・戦術・バランス・不具合を検証するための、ローカル専用の独立した研究開発基盤です。Shadowverse: Worlds Beyond の通常構築対戦ルールへの適合を長期目標とします。Cygames および公式ゲームとは非提携で、公式クライアントへの接続・操作機能は設けません。
 
-M0 では開発環境と CLI の起動を確認できます。対戦エンジン、カード取込、学習、ダッシュボードは今後のマイルストーンで扱います。
+現在は外部JSONから自作カードを検証し、個別盤面でエンジンの遷移を確認できます。正式対戦は必須36裁定のうち7件が未解決です。学習・ダッシュボードは後続工程です。
+
+## カード取り込みを試す
+
+リポジトリ直下で実行します。uv 0.10.6 が必要です。PATH 上の uv が指定範囲外の場合、以下の `uv` を `uvx uv@0.10.6` に置き換えられます。
+
+```console
+uv run --locked svlab cards schema
+uv run --locked svlab cards validate --file data/sample/workshop.json
+uv run --locked svlab cards import --file data/sample/workshop.json --dry-run
+uv run --locked svlab cards import --file data/sample/survey.json --dry-run
+uv run --locked svlab cards import --file data/sample/laboratory.json --dry-run --format json
+uv run --locked svlab cards preview --file data/sample/laboratory.json --card idea
+uv run --locked svlab cards preview --file data/sample/laboratory.json --card assemble
+uv run --locked svlab cards list
+```
+
+上記は保存しません。工房5種と測量隊14種は個別テストが通り、人による承認待ちです。実験用10種のパックは一括承認を保留します。`idea` はドロー後の追加選択、`assemble` はトークン2体の生成を個別に検証します。日本語要約と `--format json` を選べます。スキーマの既定出力はJSONです。
+
+承認するときだけ、内容と個別検査を確認したパックの `review_hash` と承認者名を指定します。保存先はGit対象外の `data/local/catalog.sqlite3`。有効版は1つで、旧版も保持します。詳細は [カード仕様](docs/CARDS.md) と [ADR 0003](docs/adr/0003-card-import.md) を参照してください。
+
+```console
+uv run --locked svlab cards approve --file data/sample/workshop.json --review-hash <確認した承認対象ハッシュ> --reviewer <承認者名>
+```
 
 M1.1 の成果は [個別裁定と初期デッキの調査記録](docs/M1_1_RULE_RESEARCH.md) と [エンジン設計](docs/adr/0002-headless-transitions.md) にあります。CLI で対戦を開始できるのは、初期デッキに必要な裁定の確定・実装・検証後です。
 
@@ -45,7 +68,7 @@ uv run --locked ruff format --check .
 uv run --locked mypy
 ```
 
-`uv sync` がプロジェクト直下に `.venv/` を作成します。初回同期には依存配布元への接続が必要です。同期済み環境では `uv run --offline --locked svlab --help` を実行できます。既定のインストール対象は CLI と開発依存です。後続機能向けの依存グループも `uv.lock` に記録し、導入時に対応する機能と合わせて検証します。
+`uv sync` がプロジェクト直下に `.venv/` を作成します。初回同期には依存配布元への接続が必要です。同期済み環境では `uv run --offline --locked svlab --help` を実行できます。既定のインストール対象は CLI、カード検証用Pydantic、開発依存です。後続機能向けの依存グループも `uv.lock` に記録しています。
 
 ## データと公開範囲
 

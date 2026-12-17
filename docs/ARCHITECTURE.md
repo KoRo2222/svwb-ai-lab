@@ -11,6 +11,8 @@ UI、CLIのヘルプと実行結果、自作のエラー、対戦ログ、リプ
 
 ## データフロー
 
+M1.4から `cards/schema.py` が外部JSONとPydanticを扱います。`compiler.py` が参照順に既存エンジンの不変型を組み立て、`dependencies.py` が必要裁定を導出します。`checks.py` は同版の実装登録を照合し、個別の遷移を検査します。`catalog.py` はSQLiteの有効版と履歴を管理し、保存時と再読込時に再計算します。エンジンはDBや外部入力形式に依存しません。 [承認境界と比較案](adr/0003-card-import.md)
+
 エンジンの型、意思決定境界、効果の処理順、自己対戦の計算量と代替設計は [ADR 0002](adr/0002-headless-transitions.md) を参照。最初に扱う裁定と開始を保留する条件は [M1.1 調査記録](M1_1_RULE_RESEARCH.md) に記載した。
 
 ```
@@ -61,13 +63,13 @@ svwb-ai-lab/
 
 ## CLI
 
-M0 は `uv run --locked svlab --help` と `--version` を提供する。後続コマンドの目標を以下に示す。
+実装済みのコマンドと確認方法は [README](../README.md) を参照。以下は後続機能を含む利用例。
 ```
 uv sync --group dev
 uv run svlab rules coverage
 uv run svlab cards import --file data/local/example.json --dry-run
-uv run svlab cards validate --pack sample
-uv run svlab cards approve --pack sample --revision 1
+uv run svlab cards validate --file data/sample/workshop.json
+uv run svlab cards list
 uv run svlab battle --config configs/battle_smoke.yaml
 uv run svlab evaluate --config configs/eval_smoke.yaml
 uv run svlab train --config configs/train_smoke.yaml
