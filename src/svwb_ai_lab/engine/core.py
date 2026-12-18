@@ -264,7 +264,12 @@ class GameEngine:
             continuation=None,
         )
 
-    def observe_events(self, events: tuple[Event, ...], actor: Seat) -> tuple[ObservedEvent, ...]:
+    def observe_events(
+        self, events: tuple[Event, ...], actor: Seat | None
+    ) -> tuple[ObservedEvent, ...]:
+        """指定席本人用の投影。None は両席に共通の公開情報だけを返す。"""
+        if actor is not None and (type(actor) is not int or actor not in (0, 1)):
+            raise ValueError("イベントの観測席が無効です")
         return tuple(
             ObservedEvent(
                 event.kind,

@@ -11,6 +11,8 @@ UI、CLIのヘルプと実行結果、自作のエラー、対戦ログ、リプ
 
 ## データフロー
 
+M1.5では `replay/fixtures.py` が固定した自作盤面を構築し、`replay/runner.py` が各席の観測生成と遷移を仲介する。`agents/random_agent.py` は本人の観測からだけ行動を選ぶ。再生時は保存IDを現在の候補と照合して同じ遷移APIに渡す。`replay/codec.py` は非公開の記録を扱い、`replay/cli.py` は再検証済みイベントを視点別に表示する。正式開始APIや運用DBへの接続はない。 [乱数・ハッシュ・確定境界](adr/0004-random-replay.md) · [将来のGUIと視点別の参照](GUI.md)
+
 M1.4から `cards/schema.py` が外部JSONとPydanticを扱います。`compiler.py` が参照順に既存エンジンの不変型を組み立て、`dependencies.py` が必要裁定を導出します。`checks.py` は同版の実装登録を照合し、個別の遷移を検査します。`catalog.py` はSQLiteの有効版と履歴を管理し、保存時と再読込時に再計算します。エンジンはDBや外部入力形式に依存しません。 [承認境界と比較案](adr/0003-card-import.md)
 
 エンジンの型、意思決定境界、効果の処理順、自己対戦の計算量と代替設計は [ADR 0002](adr/0002-headless-transitions.md) を参照。最初に扱う裁定と開始を保留する条件は [M1.1 調査記録](M1_1_RULE_RESEARCH.md) に記載した。

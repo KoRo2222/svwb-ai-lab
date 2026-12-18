@@ -4,6 +4,31 @@
 
 現在は外部JSONから自作カードを検証し、個別盤面でエンジンの遷移を確認できます。正式対戦は必須36裁定のうち7件が未解決です。学習・ダッシュボードは後続工程です。
 
+## Random Agent の判断を一手ずつ再現する
+
+Windows PowerShell で次の順に実行します。自作盤面に限った実験です。各コマンドは別プロセスで動きます。`record` は同名ファイルを置換します。完全記録と研究用表示には非公開情報が含まれるため、Gitへの追加や共有は避けてください。
+
+```powershell
+Set-Location C:\SVWB-AI-Lab
+$p = 'runs/m15-demo.json'
+uvx uv@0.10.6 run --locked svlab replay record --fixture choice --seed 7 --limit 12 --file $p
+uvx uv@0.10.6 run --locked svlab replay inspect --file $p --view research
+uvx uv@0.10.6 run --locked svlab replay verify --file $p
+```
+
+期待結果は「12手 / 確定10件」「全手・イベント・最終状態が一致」「手数上限」です。冒頭の使用、必須選択、任意選択の見送りが3手目でまとめて確定します。`verify` は保存した行動列を使って初期状態から再実行し、Agentを呼びません。
+
+```powershell
+uvx uv@0.10.6 run --locked svlab replay inspect --file $p --view research --step 3
+uvx uv@0.10.6 run --locked svlab replay inspect --file $p --view public --step 1
+uvx uv@0.10.6 run --locked svlab replay inspect --file $p --view 0 --step 1 --format json
+uvx uv@0.10.6 run --locked svlab replay batch --fixture workshop --seed 7 --limit 12 --count 20
+```
+
+既定の共通公開と席別（`0` / `1`）には確定した手だけを順に表示します。本人だけが自分のドロー名を確認できます。全コマンドで `--format json` を選べます。照合成功は終了コード0で、裁定待ちも再現できれば成功です。入力・保存エラーは1、照合不一致は2です。引数の誤りでも2になるので、機械判定にはJSONの `status` も使ってください。
+
+自作パックの `workshop` と `survey`、追加選択の `choice`、誘発連鎖の `chain`、終局確認の `lethal`、裁定待ちを試せる `choice-wait`・`blocked`・`empty-draw` を収録。選択と到達点はseedによります。[再生仕様](docs/adr/0004-random-replay.md) · [対戦画面の静止モックと設計案](docs/GUI.md)
+
 ## カード取り込みを試す
 
 リポジトリ直下で実行します。uv 0.10.6 が必要です。PATH 上の uv が指定範囲外の場合、以下の `uv` を `uvx uv@0.10.6` に置き換えられます。

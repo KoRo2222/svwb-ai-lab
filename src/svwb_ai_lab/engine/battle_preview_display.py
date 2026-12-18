@@ -54,7 +54,7 @@ def _target(target: Target) -> str:
     return f"席{target.seat}の{area}"
 
 
-def _action(action: Action) -> str:
+def action_text(action: Action) -> str:
     label = _ACTION_LABELS[action.kind]
     if action.source is not None:
         area = "手札" if action.kind == ActionKind.PLAY else "場"
@@ -85,10 +85,10 @@ def _observation(label: str, view: Observation) -> list[str]:
         )
     hand = "、".join(f"{card.name}（{card.cost} PP）" for card in view.hand) or "なし"
     lines.append(f"  観測席の手札　{hand}")
-    actions = "、".join(map(_action, view.actions)) or "なし"
+    actions = "、".join(map(action_text, view.actions)) or "なし"
     lines.append(f"  合法行動　{actions}")
     for blocked in view.blocked_actions:
-        lines.append(f"  裁定確認待ち　{_action(blocked.action)}（{blocked.rule_id}）")
+        lines.append(f"  裁定確認待ち　{action_text(blocked.action)}（{blocked.rule_id}）")
     if view.outcome is not None:
         reasons = {
             "concession": "投了",
@@ -116,11 +116,11 @@ def summary_text(result: BattlePreview) -> str:
         lines.append("指定した直接召喚の発動時点を解決")
     for index, action in enumerate(result.steps):
         label = "試した行動" if result.rule_id and not result.events else "実行した行動"
-        lines.append(f"{label}　{_action(action)}")
+        lines.append(f"{label}　{action_text(action)}")
         if index < len(result.choices):
             lines.extend(_observation("追加選択中", result.choices[index]))
     lines.extend(_observation("行動後", result.after))
-    lines.append("公開・観測ログ")
+    lines.append(f"席{result.before.seat}本人の観測ログ（自分のドロー名を含む）")
     if not result.events:
         lines.append("  なし")
     for event in result.events:
@@ -144,6 +144,7 @@ def json_result(result: BattlePreview) -> dict[str, object]:
     steps = [{"action_id": action.action_id, **asdict(action)} for action in result.steps]
     return {
         "profile": "component_fixture",
+        "viewer": result.before.seat,
         "message": _FIXTURE,
         "scenario": result.scenario,
         "status": "waiting" if result.rule_id is not None else "passed",

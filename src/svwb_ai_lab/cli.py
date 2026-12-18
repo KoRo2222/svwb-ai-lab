@@ -21,6 +21,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     commands = parser.add_subparsers(dest="command")
     from .cards.cli import configure
+    from .replay import cli as replay
+
+    replay.configure(
+        commands.add_parser("replay", help="自作盤面の記録・表示・再生検証", allow_abbrev=False)
+    )
 
     configure(
         commands.add_parser(
@@ -66,6 +71,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="出力形式（json は既定、summary は日本語の要約）",
     )
     options = parser.parse_args(argv)
+    if options.command == "replay":
+        return replay.run(options)
     if options.command == "cards":
         from .cards.cli import run
 

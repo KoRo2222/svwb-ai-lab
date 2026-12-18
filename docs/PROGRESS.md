@@ -229,6 +229,37 @@ PATH上のuv 0.13.16は指定範囲外。仮想環境のpythonを直接起動し
 | `uv run --locked svlab cards preview --file data/sample/laboratory.json --card <id> --format json` | idea・assemble・soften・maker・sparkの手札使用に成功 |
 | `git -c core.safecrlf=false diff --check` と新規ファイルの `diff --check --no-index` | 空白エラーなし |
 
+## 2026-12-19 / M1.5　Random Agent と決定的リプレイ
+
+自作盤面での記録と別プロセス再生を受入。正式20試合の条件は未達でM1.5全体は保留。開始時の `git status -sb` は main と origin/main が同期、`git log -1` は d4cd02ad1c2a5f803c04539a2e5bce02899f8389、`git diff` は空。前回報告の1件先行は解消されていた。コミット、push、運用カタログ承認、学習、M1.6統合は実施しない。
+
+### 実装と判断
+
+- `agents/random_agent.py`、`replay/`、CLIに一様選択、盤面固定、非公開JSON、行動列による再生、視点別表示、複数seed比較を追加。[ADR 0004](adr/0004-random-replay.md) に乱数の分離、版の固定、暫定選択の確定境界を記録。CLI実演は [README](../README.md) 参照。
+- `engine/core.py` と `engine/battle_preview_display.py` で共通公開と本人の区別を明示。laboratoryのideaとmakerで「試験用の木人」はドロー時の private_card から席0本人への投影。表示見出しとJSONに視点を追加。両席の手札・山札・内部ID・乱数を変えた比較、選択者以外に途中経過が見えないことを `tests/unit/test_replay.py` で検査。`tests/integration/test_replay_cli.py` ではプロセス間照合、改変、欠落、書込失敗を検査。
+- workshop 5種と survey 14種は取り込み検査済み・承認可能な固定サンプル。laboratory 10種は保留。リプレイ入力に使わない。承認済みDBは不要。版別裁定の昇格なし。分類索引R17に記録を追記。
+- [対戦画面の設計](GUI.md)・自作SVG・ARCHITECTURE・ROADMAPを更新。Edgeで1920×1080に描画し、画面と3候補を確認。GUI依存追加なし。
+
+### 実行記録
+
+Windows PowerShell、CPython 3.12.10。PATHのuvは0.13.16のため、表中の `uv` は `uvx uv@0.10.6`、`svlab` は `uvx uv@0.10.6 run --locked svlab` を示す。
+
+| コマンド | 実測結果 |
+|---|---|
+| `uv run --locked pytest -q --tb=short` | 前244件成功（7.02秒）、後307件成功（10.12秒）。新規63件 |
+| `svlab rules-status` | 前後とも wb-constructed / 20261209-r1、76件。verified 42、implemented 5、specified 10、unknown 19。実装登録47、正式開始不可 |
+| `svlab battle-preview all --format summary` | 前後とも20件成功、4件が想定どおり裁定待ち |
+| `svlab cards list`、`svlab cards preview --file data/sample/laboratory.json --card idea` と `--card maker` | 運用承認0件。本人用のドロー表示を確認 |
+| `svlab replay record --file runs/m15-check/demo.json --fixture choice --seed 7 --limit 12`、`svlab replay inspect --file runs/m15-check/demo.json --view research --step 3`、`svlab replay verify --file runs/m15-check/demo.json` | 16,250バイト、12手・確定10件、手数上限。全手・イベント・最終状態一致。inspectで `--view public`、`0`、`1` の各 `--step 1` を比較し、席0だけドロー名を確認 |
+| `svlab replay batch --fixture workshop --seed 7 --limit 12 --count 20` | 20件すべてで記録なし・あり・一時保存後の再生が一致。17件は手数上限、seed 13・18・25はR06.90で停止 |
+| `uv run --locked ruff check .`、`uv run --locked ruff format --check .`、`uv run --locked mypy` | 指摘なし、62ファイル整形済み、43ファイル型エラーなし |
+| `uv lock --check`、`uv pip check` | ロック73件、導入済み20件に不整合なし |
+| `git -c core.safecrlf=false diff --check`、新規12ファイルの `diff --check --no-index`、`git check-ignore runs/m15-check/demo.json runs/m15-check/battle.png` | 空白エラーなし。非公開の記録と描画確認用PNGは除外。変更対象に秘密鍵・トークン等の代表的な文字列の検出なし |
+
+小規模計測は Core i7-13700F、直列、試合ID demo。1回の予熱後に seed 7〜26 で同じ盤面を作成し、記録なしを先に、次にハッシュ計算・JSON保存・置換込みを perf_counter で計測。全20件合計で0.076秒と0.388秒、保存合計397,566バイト。再読込・照合時間は除外。単回の短い検証で、正式対戦や学習の速度には外挿できない。
+
+次に進めるのはGUI0の比較設計、または個別に独立した追加能力の検討。正式開始の必須36件のうち R02.90、R02.91、R03.91、R06.90、R07.06、R07.90、R08.90 が残る。対象カードの依存裁定、承認済み版、正式開始経路をそろえ、正式20試合と再現を検証するまで、M1.6の統合受入とM1の完了を保留する。
+
 ## セッション記録テンプレート
 - 日付 / タスクID / 状態:
 - 変更ファイル:
